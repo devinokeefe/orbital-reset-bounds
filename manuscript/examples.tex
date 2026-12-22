@@ -1,0 +1,59 @@
+\ifFull\section{Examples and limits of the bounds}\else\section{Proofs of the sharpness statements}\fi\label{sec:sharp}
+
+\subsection{Blocks of size five}\label{sec:five}
+
+We attain Proposition~\ref{prop:five} inside synchronizing automata. The base case uses the cycle and transposition reported in \cite[Section~4]{DS26}.
+
+Take $U=\{0,1,2,3,4\}$, $a=(0\,1\,2\,3)$, $c=(0\,4)$ and the initial arc $1\to3$. Write $xy$ for $x\to y$. Applying $a,c$ to the newly obtained arcs gives the following list, with repetitions removed.
+\[
+\begin{array}{c|cccccc}
+ \text{least length}&0&1&2&3&4&5\\ \hline
+ \text{arcs}&13&20&24,31&02,34&04,30,42&01,14,40,43
+\end{array}
+\]
+At step four the strong components are the source $\{1,3\}$ and the sink $\{0,2,4\}$. At step five they merge. Both the source count and the sink count stay equal to one, and the potential drops from four to two.
+
+Now use $Q=\{0,\ldots,b-1\}\times U$. Lift each $d\in\{a,c\}$ to the permutation
+\[
+  (j,x)\widehat d=
+  \begin{cases}
+     (j+1,x)&j<b-1,\\
+     (0,xd)&j=b-1.
+  \end{cases}
+\]
+The action is transitive, since every return to layer zero after $b$ steps can perform either base permutation. Start the arc in layer zero, from $(0,1)$ to $(0,3)$. No arc joins distinct layers. At step $t\ge j$ the graph in layer $j$ is precisely the base graph at step $\floor{(t-j)/b}$. Indeed a word reaching that layer has length $ub+j$ and performs $u$ freely chosen base moves. The last layer becomes strongly connected at
+\[
+  \rho=5b+(b-1)=6b-1=n-1+b.
+\]
+Thus a uniform estimate $\rho\le n+o(n)$ is impossible when disconnected terminal graphs are allowed.
+
+Adjoin a single letter $f$ that sends $(0,1)$ to $(0,3)$, interchanges $(0,0)$ and $(1,0)$ if $b>1$, and fixes all remaining points. Its missing and double outputs give exactly our initial arc. The automaton synchronizes. Every set splitting a layer extends by~\eqref{eq:extension}. For a nonempty proper union of layers, take preimages under the lifted permutations to rotate it until exactly one of layers zero and one belongs to it. The preimage under $f$ now splits a layer with no size change. Iterating these operations starting from a singleton proves the assertion.
+
+For $b>1$ the last layer itself first splits under preimage at length $b-1$. Until $b-2$ permutation letters have been read backwards, the single layer stays outside layers zero and one, where $f$ has no effect on its preimage. After $b-2$ such letters it is layer one, and $f$ splits it. This attains Lemma~\ref{lem:split}.
+
+Finally, take the two points with coordinates $1,3$ in the last layer. The first entering arc appears at $6b-1$. By~\eqref{eq:fibre}, the shortest word enlarging their preimage with exactly one occurrence of $f$ has length $6b$. A permutation prefix cannot affect the size of the preimage. For $b>1$ two occurrences suffice at half this cost. Take $f\widehat a^b f\widehat a^{2b-2}$. Reading preimages from right to left, the first three factors give successively
+\[
+ \{(1,0),(1,2)\},\qquad \{(0,0),(1,2)\},\qquad
+ \{(0,3),(1,1)\}.
+\]
+The remaining $f$ increases the size to three. Thus the lower bound $6b$ concerns a particular way of extending a set, and gives no such lower bound on the reset threshold.
+
+\ifFull
+\subsection{The connected case in odd degree}\label{sec:odd}
+
+The online project \cite[Sections~1 and~4]{DS26} reports a cycle and transposition giving $\rho=n$ in odd degree. We give a direct verification for the following choice of arc. Take $n=2k+1$ with $k\ge2$, and write the points as $\mathbb Z/(2k)\mathbb Z$ together with $\infty$. Let $a$ add one on the cyclic part and fix $\infty$, let $c=(0\,\infty)$ and begin with $1\to k+1$.
+
+No arc leaves $\{0,k,\infty\}$ through step $2k$. Until the first $c$ that moves an endpoint, the arc is antipodal. If this $c$ moves the tail, the resulting arc is $\infty\to k$ and at least $2k$ letters have been used. If it moves the head, the result is $k\to\infty$ after at least $k$ letters. In the remaining at most $k$ letters, the tail finishes in $\{0,k,\infty\}$ only if there are zero or $k$ rotations. In both cases the head also finishes in this set.
+
+By time $2k+1$ all antipodal pairs occur in both directions. Contract each pair to its residue modulo $k$. The words $a^{k-1}cac a^j$, $0\le j<k$, give the arcs $j+1\to j$ on these residues, a directed cycle. We already have both arcs between $k$ and $\infty$. Hence $\rho=2k+1$. The same lift to $b$ layers gives $\rho=n+b-1$ on $n=b(2k+1)$ vertices.
+\fi
+
+\subsection{Dependence on the diameter}
+
+The order $d(1+\log(n/d))$ in~\eqref{eq:budget} is necessary even for $\rho$ alone. On $U=\mathbb F_2^k$, $k\ge1$, take all translations and the cyclic shift $e_1\mapsto e_2\mapsto\cdots\mapsto e_k\mapsto e_1$ of the standard basis. Start with $0\to e_1$. Changing the last coordinate across an arc requires at least $k-1$ shifts. At step $k-1$ only $0\to e_k$ does so, leaving no arc from last coordinate one to zero. At step $k$ every translate of every basis arc is available, so the graph is strongly connected.
+
+Lift these generators to $b$ layers as above, starting in layer zero. Then
+\[
+ n=b2^k,\qquad d=2b-1,\qquad \rho=b(k+1)-1 .
+\]
+Indeed, a change of coordinate on the way from layer zero to layer $b-1$ requires a wrap, and one wrap suffices for arbitrary routing by a translation. The radius follows from the same layer calculation. Since $2^{k-1}< n/d\le 2^k$, this gives the claimed order. It does not show sharpness of the reset estimate~\eqref{eq:fast}.

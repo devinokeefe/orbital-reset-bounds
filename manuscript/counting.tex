@@ -1,0 +1,45 @@
+\section{Counting long extensions}\label{sec:saving}
+
+The bound~\eqref{eq:raw} allows a fresh cost of $\rho+1$ at every intermediate size. We use a single earlier graph to bound the total cost above a common cutoff. Ferens and Szyku{\l}a \cite[Corollary~6.7]{FS26} obtain a logarithmic saving per state for completely reachable automata by summing a harmonic series. Our argument uses a different count and does not assume complete reachability. Call a vertex set \emph{initial} if no arc enters it from outside.
+
+\begin{lemma}\label{lem:code}
+Suppose a digraph has $c$ strong components, of which $e$ are sources or sinks of the condensation, counted once each. If some arc joins distinct strong components, the number of nonempty proper initial sets is at most $2^{c+e-4}$.
+\end{lemma}
+\begin{proof}
+Choose a source $A$ that is not a sink and a sink $B$ that is not a source, by extending an arc of the condensation in both directions. An initial set $S$ is a union of strong components. Record one membership bit for each component other than $A,B$. For each of the $e-2$ other sources or sinks $C$, record one additional bit, the membership of $A$ if $C\subseteq S$ and that of $B$ otherwise.
+
+If some source other than $A$ is included, its additional bit determines membership of $A$. Otherwise $A$ is included, since a nonempty initial set contains a source. Dually, an excluded sink other than $B$ reveals membership of $B$, and if there is none then $B$ is excluded, since $S$ is proper. This recovers $S$ from $c+e-4$ bits.
+\end{proof}
+
+Equality holds for a single source and sink with an antichain of $c-2$ components between them. The assumption of an arc between components is essential.
+
+\begin{theorem}\label{thm:saving}
+Under the hypotheses of Theorem~\ref{thm:balanced}, put $M=r-2$ and write $r-1=2t+\varepsilon$ with $\varepsilon\in\{0,1\}$. For every integer $1\le s\le t$,
+\begin{equation}\label{eq:saving}
+ \rt(\Aut)\le r+2+M(n+t-s)+2^{2s+\varepsilon-2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $j=n-1+t-s$. First suppose $j<\rho$. The weak partition has stabilized, so Lemma~\ref{lem:drop} gives
+\[
+  \Phi_j\le n-b(h-1)-2(t-s)\le 2+2s+\varepsilon .
+\]
+Thus the family $\mathcal I$ of nonempty proper initial sets of $D_j$ has size at most $2^{2s+\varepsilon-2}$ by Lemma~\ref{lem:code}.
+
+Consider a middle extension in Theorem~\ref{thm:balanced}, starting from $S$. Use a shortest splitting word $v$ if needed, or the empty word otherwise. Put $T=Sv^{-1}$ and take a shortest permutation word $g$ moving some arc of $E$ into $T$ from outside. Write $p=|g|$. The extension costs $|v|+p+1$. We charge $|v|+\max(0,p-j)$ of these letters to distinct members of $\mathcal I$ of size $|S|$.
+
+First, the preimages of $S$ under the proper suffixes of $v$ are unions of blocks, hence initial. Their sizes are preserved by balance and they are distinct, since a repetition could be deleted. Next, for each $0\le z<p-j$ take the preimage of $T$ under the suffix of $g$ of length $z$. It splits a block, since permutations in $\Gamma$ permute the blocks. The least length that moves an arc of $E$ into this preimage from outside is exactly $p-z$, by minimality of $p$. This exceeds $j$, so these sets also belong to $\mathcal I$. Their distinct least lengths distinguish them from one another, and none is a union of blocks.
+
+Different extensions start at different sizes. Thus at most $|\mathcal I|$ letters are charged over the whole construction, leaving at most $j+1$ per middle extension. This proves~\eqref{eq:saving}.
+
+Now suppose $\rho\le j$. Set $x=b-1$. Theorem~\ref{thm:radius} gives $\rho\le n-1+t-x$, so~\eqref{eq:raw} yields
+\[
+ \rt(\Aut)\le r+2+M(n+t-\max(s,x))+x^2.
+\]
+If $x>s$, then $x+s\le 2x-1\le M$, using $n\ge b(h+1)$. Hence $x^2-s^2\le M(x-s)$. In both cases the remaining surcharge is at most $s^2\le 4^{s-1}\le 2^{2s+\varepsilon-2}$, since $s\le2^{s-1}$.
+\end{proof}
+
+\begin{proof}[\ProofTarget{\eqref{eq:asymp}}]
+For $M\ge4$ take $s=\floor{(\log_2 M)/2}$ in~\eqref{eq:saving}. Then $1\le s\le t$ and $2^{2s+\varepsilon-2}\le M/2$. This saves at least $\tfrac12 M\log_2 M-O(M)$ compared with $F(n,r)$. For defect one, $M=n-3$.
+\end{proof}
+

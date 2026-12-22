@@ -1,0 +1,114 @@
+\section{Extending preimages}\label{sec:reset}
+
+Let $\Aut=(Q,\Sigma,\delta)$ be a deterministic complete automaton, with $|Q|=n\ge3$. We write $xw$ for the image of $x$ under the word $w$, and $Sw^{-1}=\{x:xw\in S\}$ for a preimage, also when $w$ is singular. Fix a transitive set $\Gamma$ of permutation letters, meaning that $\langle\Gamma\rangle$ acts transitively on $Q$.
+
+We use two conditions on the initial arcs $E$ and the letters. First, for every $(p,q)\in E$ and $S\subseteq Q$, require
+\begin{equation}\label{eq:enter}
+ q\in S,\ p\notin S
+ \quad\Longrightarrow\quad
+ |Sa^{-1}|>|S|\ \text{ for some }a\in\Sigma .
+\end{equation}
+The letter may depend on $S$. Second, using the terminal weak blocks $\Blocks$ for $\Gamma,E$, we say the letters are \emph{balanced} if
+\begin{equation}\label{eq:balanced}
+ |Ca^{-1}|=|C|\qquad(C\in\Blocks,\ a\in\Sigma).
+\end{equation}
+This holds for all unions of blocks by additivity. A preimage of a block need not itself be a block.
+
+Say that $S$ \emph{splits} a block if it meets the block and misses at least one of its elements. If $S$ splits a block then an arc of $D_\rho$ enters $S$. Write the arc as $(pg,qg)$ with $(p,q)\in E$, $|g|\le\rho$. Applying~\eqref{eq:enter} to $Sg^{-1}$ gives
+\begin{equation}\label{eq:extension}
+ |S(ag)^{-1}|>|Sg^{-1}|=|S|.
+\end{equation}
+Thus $\rho+1$ letters suffice. We must also deal with unions of blocks. Borisov \cite[Section~3]{Borisov26} obtains the following $b-1$ bound in the defect-one case by linear algebra.
+
+\begin{lemma}\label{lem:split}
+Assume balance and synchronization. If $S$ is a nonempty proper union of blocks, there is a word $v$ of length at most $b-1$ such that $Sv^{-1}$ splits a block and $|Sv^{-1}|=|S|$.
+\end{lemma}
+\begin{proof}
+If all preimages were unions of blocks, successive preimages under letters would always preserve size. A reset word gives a preimage of size zero or $n$, a contradiction. Choose a shortest $v$ producing a split, of length $\ell$. Each proper suffix still gives a union of blocks, so every step, including the last preimage under a letter, preserves size.
+
+For $j\ge0$, group states by agreement on all tests $xw\in S$ with $w\in\Sigma^*$ and $|w|\le j$. Initially there are two classes. If two successive partitions coincide, each letter acts on the classes by prepending it to the tests. Consequently no later test can separate equivalent states. There must therefore be strict refinement up to and including step $\ell$. At step $\ell-1$ each block is still contained in a class. This gives $2+(\ell-1)\le b$.
+\end{proof}
+
+\begin{theorem}\label{thm:balanced}
+Assume synchronization, \eqref{eq:enter} and \eqref{eq:balanced}. Suppose that, for some $q\in Q$, $E$ contains $(p,q)$ for each $p$ in a set $H$ of $h\ge1$ distinct tails, and some letter has a fibre of size at least $h+1$. Put $r=n-h\ge2$. Then
+\begin{align}
+ \rt(\Aut)
+ &\le r+2+(r-2)(\rho+1)+(b-1)^2\label{eq:raw}\\
+ &\le r+2+(r-2)\left(n+\floor{\frac{n-b(h+1)}2}\right)+(b-1)^2
+ \le F(n,r).\label{eq:block}
+\end{align}
+If $b=1$, the conclusion holds without assuming synchronization.
+\end{theorem}
+\begin{proof}
+Begin with the singleton consisting of an output with at least $h+1$ antecedents. Taking its preimage costs one letter. While the current set $S$ has size at most $n-2$, extend by~\eqref{eq:extension}, first applying Lemma~\ref{lem:split} if $S$ is a union of blocks. Each new word is prepended to the word already constructed.
+
+There are at most $n-2-(h+1)+1=r-2$ such extensions. Each starting size is visited at most once, even if an extension adds several states. A union of blocks can occur only at one of $m,2m,\ldots,(b-1)m$, so the total additional cost in Lemma~\ref{lem:split} is at most $(b-1)^2$.
+
+If the set now has size $n-1$, let $x$ be its missing state. The vertices reachable from $H$ by words of length at most $j$ in $\Gamma$ increase in number at every step until they exhaust $Q$, by transitivity. Thus $pg=x$ for some $p\in H$ and $|g|\le n-h=r$. Since $qg\ne x$, \eqref{eq:enter} supplies the last extension at cost at most $r+1$. If we reached $Q$ earlier, this step is unnecessary. The final preimage of our original singleton is $Q$, proving~\eqref{eq:raw}. When $b=1$, every nonempty proper set splits the only block and the construction itself proves synchronization.
+
+Theorem~\ref{thm:radius} gives the first comparison in~\eqref{eq:block}. For $b=1$ the expression there is $F(n,r)$. For $b\ge2$ we have $b(h+1)\le n$, because $H\cup\{q\}$ lies in one block. Hence $r-2=n-h-2\ge b-1$. Replacing $b$ by $1$ in the floor increases it by at least $b-1$, as $h+1\ge2$. This absorbs $(b-1)^2$.
+\end{proof}
+
+\begin{proof}[\ProofTarget{Theorem~\ref{thm:rank} and~\eqref{eq:B}}]
+For a singular letter $a$ let $H_a=Q\setminus Qa$ and let $d_a$ be the unique output with more than one antecedent. Its fibre has size $|H_a|+1$. For every $S\subseteq Q$,
+\begin{equation}\label{eq:fibre}
+ |Sa^{-1}|-|S|=|H_a|\ind_S(d_a)-|H_a\cap S|.
+\end{equation}
+Take all arcs $(p,d_a)$ for $p\in H_a$ over all singular letters. There is at least one such letter by synchronization. Formula~\eqref{eq:fibre} proves~\eqref{eq:enter}. For each $a$, the set $H_a\cup\{d_a\}$ lies in a single block, proving balance. Choose $a$ of minimum rank and apply Theorem~\ref{thm:balanced} with $h=|H_a|=n-r$. This gives~\eqref{eq:F}, and $F(n,n-1)=B(n)$.
+
+For $r=2$, $F(n,r)=4\le(n-1)^2$. For $r\ge3$ and $r\le(\sqrt3-1)n$, the integer $r(2n+r)$ is strictly below $2n^2$, since $\sqrt3$ is irrational. Thus
+\[
+  2F(n,r)\le r(2n+r)-4n-r+6
+  \le 2n^2-4n+5-r\le2(n-1)^2.\qedhere
+\]
+\end{proof}
+
+\ifFull
+The value $F(n,2)=4$ is attained for every $n\ge3$. On $\mathbb Z/n\mathbb Z$ take $g:x\mapsto x-1$ and let $f$ map $0$ to $1$ and every other point to $0$. The letter $f$ interchanges the two points in its image, and $fgf$ still has rank two. As a reset needs at least two occurrences of $f$, no word of length at most three resets, whereas $fg^2 f$ does.
+\fi
+
+\subsection{Consequences and scope}
+
+For defect one, \eqref{eq:block} reads
+\begin{equation}\label{eq:Bb}
+ \rt(\Aut)\le B(n)-(b-1)(n-b-2).
+\end{equation}
+For $m=2,3$ one can use $\rho\le n-1$ in~\eqref{eq:raw}, obtaining $1+n+(n-3)n+(b-1)^2$, the small-block estimates in \cite{DS26}. For $m=5$ Proposition~\ref{prop:five} gives $1+n+(n-3)(n+b)+(b-1)^2$.
+
+One may select just some of the singular letters with one nonsingleton fibre and use all their arcs. Other letters may have any kernel type subject to balance. \ifFull For instance, take $Q=\{0,1\}^2$, with the two coordinate flips. Let $a$ send $00$ to $01$ and fix the other states, and let $c$ send $(x,y)$ to $(y,y)$. The arc of $a$ gives the two rows of constant first coordinate as blocks. Preimages under $c$ are columns. Both singular letters are essential. Without $c$ distinct first coordinates remain distinct, and without $a$ the same holds for second coordinates. The word $cac$ resets. The same example shows why arbitrary missing and repeated outputs need not give valid arcs. For $c$ consider $01\to11$ and $S=\{10,11\}$. This arc enters $S$, yet all four letters preserve its preimage size.\fi
+
+\ifFull
+\paragraph{Combining singular letters.}
+For a letter $a$ define the vector $\Delta_a$ by $\Delta_a(z)=|\{x:xa=z\}|-1$. If $e_q-e_p$ is a nonnegative linear combination of the $\Delta_a$, then $p\to q$ satisfies~\eqref{eq:enter}. Indeed, summing over a set $S$ containing $q$ but not $p$ gives $1$ as a nonnegative linear combination of the gains $|Sa^{-1}|-|S|$. Some gain must be positive. Here $e_x$ denotes the coordinate vector at $x$.
+
+This criterion can work when \emph{no} singular letter has just one nonsingleton fibre. On $\{0,1\}\times\{0,\ldots,t-1\}$, $t\ge3$, use the row swap and all adjacent column swaps. Let $f$ move column one onto column zero, preserving rows. Let $g$ move row zero onto row one in columns zero and one. Both fix all other points. Each has two double fibres and rank $2t-2$. We have
+\[
+  \Delta_f+\Delta_g=2(e_{(1,0)}-e_{(0,1)}).
+\]
+The translates of $(0,1)\to(1,0)$ are all ordered pairs differing in both coordinates. They form a strongly connected graph, since any two points in the same row have a common neighbour in the other row and the arcs occur in both directions. Theorem~\ref{thm:balanced} applies with $h=b=1$. Both singular letters are necessary, since without $g$ rows remain distinct and without $f$ columns remain distinct.
+
+In fact the reset threshold is $\binom{t}{2}+1$. The sum of the indices of the occupied columns starts at $\binom{t}{2}$. Each letter decreases it by at most one, and $g$ leaves it unchanged. At the first time just one column remains it is column zero, since only $f$ can merge columns. Thus at least $\binom{t}{2}$ letters other than $g$ are needed, as well as at least one $g$. Conversely, for $j=1,\ldots,t-1$, move the still occupied column $j$ down to column one by $j-1$ adjacent swaps and apply $f$. After these $\binom{t}{2}$ letters, one $g$ finishes. Up to identity maps, the action on columns is the example $V_t$ of \cite{GGJGV19}.
+\fi
+
+\ifFull
+\subsection{Permutation groups, monoids and reachability}
+\begin{corollary}\label{cor:primitive}
+Suppose $\Gamma$ generates a transitive group with no proper block of imprimitivity of size at least $k\ge2$. Adjoin a letter with a fibre of size $k$ and all other nonempty fibres of size one. This suffices for synchronization, with reset threshold at most $F(n,n-k+1)$ for $k<n$. Further letters are arbitrary.
+\end{corollary}
+\begin{proof}
+The weak block containing the $k-1$ missing outputs and the multiple output has size at least $k$, hence is $Q$. Apply Theorem~\ref{thm:balanced}, or use the constant letter when $k=n$.
+\end{proof}
+
+The qualitative conclusion is part of the characterization by Ara\'ujo and Cameron \cite[Theorem~2]{AC14}. As in \cite[Lemma~15]{RS24}, one may also bound the reset threshold over \emph{all} generating sets of a transformation monoid. Suppose its group of units satisfies the hypothesis of Corollary~\ref{cor:primitive} and its largest singular rank is $r=n-k+1\ge2$, attained by a one-point singular $f$. In any generating set the units generate the group of units, by monotonicity of rank under multiplication. The first singular generator in a product for $f$ must have rank $r$. No subsequent factor can merge any two current images. Thus this generator has the same fibre sizes as $f$, and the corollary gives the bound $F(n,r)$.
+
+In particular, for the full transformation monoid on $n$ points, take $k=2$. Every generating set contains permutations generating the symmetric group and a letter of rank $n-1$. Those permutations and one such letter already synchronize by Corollary~\ref{cor:primitive}. Apply Theorem~\ref{thm:main} to that subalphabet. Restoring any other letters cannot increase the threshold. Compare the earlier upper bound $2n^2-6n+5$ of Gonze et al.\ \cite[Theorem~7]{GGJGV19}. Their automata $V_n$ \cite[Theorem~4]{GGJGV19} have threshold $n(n-1)/2$. The permutation letters are adjacent transpositions on a path, so $d=n-1$.
+
+For $b=1$ and initial arcs from defect-one letters one obtains \emph{complete reachability}, i.e., every nonempty subset is the image of $Q$ under some word \cite{BV16}. See also Hoffmann \cite[Theorem~4.2]{Hoff21} for primitive actions, \cite[Theorem~7]{RS24} for one singular letter and \cite[Section~5]{Borisov26} for quantitative refinements. In fact for a set of size $1\le s<n$ a length of
+\[
+ n+(n-s-1)\bigl(n-1+\floor{n/2}\bigr)
+\]
+suffices. Start with that set and iterate~\eqref{eq:extension} up to $Q$, using the last-step estimate of Theorem~\ref{thm:balanced}. At each step choose the letter giving the entering arc. Its only missing output after the permutation suffix lies outside the current set, so the enlarged preimage maps \emph{onto} that set. For $k>2$ this need not hold, since permutations and a single rank-$(n-k+1)$ map cannot realize an image of size $n-1$.
+\else
+If the group is primitive then $b=1$. Thus one letter with just one nonsingleton fibre suffices for synchronization \cite{AC14}, with the bound~\eqref{eq:F} for its rank $r\ge2$. For a defect-one letter, each extension maps the enlarged preimage onto the target since its missing output lies outside. This gives complete reachability, meaning that all nonempty subsets are images of $Q$ \cite{BV16,Hoff21}.
+\fi
+

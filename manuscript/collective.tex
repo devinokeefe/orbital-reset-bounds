@@ -1,0 +1,43 @@
+\section{Relaxing the balance equations}\label{sec:collective}
+
+We can weaken the individual balance equations~\eqref{eq:balanced}. Keep transitivity, the entering condition~\eqref{eq:enter} and the hypotheses on $h,r$ and the fibre in Theorem~\ref{thm:balanced}. Consider the following conditions.
+\begin{description}
+\item[(U)] For each union $S$ of blocks, either $|Sa^{-1}|=|S|$ for every letter $a$, or $|Sa^{-1}|>|S|$ for at least one letter $a$.
+\item[(C)] The only congruence containing the block equivalence is the universal relation. A congruence is an equivalence preserved by every letter.
+\end{description}
+A sufficient condition for (U) is the existence of positive weights $\lambda_a$ such that
+\[
+  \sum_{a\in\Sigma}\lambda_a\bigl(|Ca^{-1}|-|C|\bigr)=0
+  \qquad(C\in\Blocks).
+\]
+Indeed, add these equations over the blocks of $S$. Asking for the same equations at each individual state would give Steinberg's pseudo-Eulerian condition \cite{Steinberg11}. Balance implies (U), and balance together with synchronization implies (C) by Lemma~\ref{lem:split}.
+
+\begin{proposition}\label{prop:unions}
+Assume (U). If $\Aut$ synchronizes, then \eqref{eq:raw}--\eqref{eq:block}, \eqref{eq:saving} and the sufficient conditions on $d$ for the \Cerny{} bound still hold. In~\eqref{eq:raw} one may replace $(b-1)^2$ by $(b-1)(z-1)$, where $z$ is the dimension of
+\[
+ K=\left\{f:Q\to\mathbb R:
+ f\text{ is constant on each block and }
+ \sum_x f(xa)=\sum_x f(x)\text{ for every }a\in\Sigma\right\}.
+\]
+Alternatively, assume (C) in place of synchronization. Then $\Aut$ synchronizes and all these bounds hold, as does~\eqref{eq:fast}.
+\end{proposition}
+\begin{proof}
+Let $\varnothing\ne S\subsetneq Q$. Under synchronization take a shortest word $v$ for which $\ind_{Sv^{-1}}\notin K$. Such a word exists. Otherwise all successive preimages would preserve size, contradicting a reset. Put $L=|v|$. The spaces
+\[
+ V_j=\operatorname{span}\{\mathbf 1,\ind_{Sw^{-1}}:|w|\le j\}
+\]
+start with dimension two. If $V_j=V_{j+1}$, the space $V_j$ is invariant under $f\mapsto(x\mapsto f(xa))$ for each letter $a$, so it never grows again. For $L>0$ this gives $L+1\le\dim V_{L-1}\le z$, and for $L=0$ we have $z\ge1$.
+
+All proper suffixes of $v$ give unions of blocks on taking preimages of $S$, and size is preserved up to and including $Sv^{-1}$. This last set either splits a block or admits a one-letter extension by (U). Thus at most $z-1\le b-1$ extra letters are needed, only at sizes divisible by $m$. This proves the claimed improvement of~\eqref{eq:raw}. The middle cost is still at most $\rho+b$. The proof of~\eqref{eq:saving} is unchanged, since the $L$ proper suffixes give distinct initial sets by minimality, and a one-letter extension needs no permutation suffix.
+
+Now suppose (C) holds. This says precisely that every nonempty proper union $S$ has a preimage splitting a block. Indeed, if none splits, agreement on all tests $xw\in S$ is a nonuniversal congruence containing the block equivalence. Conversely, a class of such a congruence can never split a block on taking preimages. Every splitting word takes the indicator outside $K$. Thus $v$ still exists and $|v|\le\ell(S)$, the shortest splitting length of Section~\ref{sec:diam}. The same construction proves synchronization and the same bounds. Lemma~\ref{lem:halves} only needs the existence of a splitting word, giving~\eqref{eq:fast} as well.
+\end{proof}
+
+In fact (C) implies synchronization even without (U), by averaging. Take a largest set $S$ that can be mapped to a point. For any letter $a$ and uniform permutation $g$ in $\langle\Gamma\rangle$, the set $Sg^{-1}a^{-1}$ can also be mapped to a point and has mean size $|S|$, by transitivity. Thus it always has size $|S|$. Taking $g$ to be the identity and iterating, all preimages have maximum size. None can split a block by~\eqref{eq:extension}, so (C) forces $S=Q$. For comparison, Volkov \cite{Volkov24} proves synchronization for primitive automata with a one-point singular letter, without requiring transitive permutation letters.
+
+\paragraph{A family requiring the weaker condition.}
+Let $Q=\mathbb F_2^k\times\{0,\ldots,m-1\}$ with $k\ge2$ and $m\ge3$. Use the individual bit flips and the adjacent column swaps as permutations. Let $f$ move $(0,1)$ to $(0,0)$ and fix all other points. Its arc gives the rows as blocks. For $1\le j\le k$, let $g_j$ flip bit $j$ in column zero only, on even rows for $j=1$ and on odd rows for $j>1$, fixing all remaining points. Parity refers to the sum of the bits.
+
+Each row gains or loses one point under preimages by $g_j$, with opposite signs for $g_1$ and $g_j$ when $j>1$. Weights $k-1$ on $g_1$ and one on all other letters give (U). Any nontrivial cut of the rows crosses an edge of the cube. The corresponding $g_j$ splits one row across this cut, proving (C). All row imbalance vectors are zero or equal up to sign to the same parity vector, so $z=b-1$. We use $h=1$ and $r=n-h=n-1$, although the minimum letter rank is $n-2^{k-1}$. The \Cerny{} bound follows since $d=k+m-1\le n/3$.
+
+No arc between rows satisfies~\eqref{eq:enter}. For such an arc take the union of the head row and a row of opposite parity different from the tail row. The arc enters this set and every letter preserves its preimage size. Hence any admissible blocks refine the rows, ruling out individual balance by additivity. Positive statewise balance also fails, since only $f$ changes the number of antecedents of $(0,1)$. Nor can a singular letter be omitted. Without $f$ the columns are permuted, and without $g_j$ the two values of bit $j$ are permuted.

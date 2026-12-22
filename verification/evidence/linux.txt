@@ -1,0 +1,47 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
++ lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Group.Subgroup.Lattice Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Union Mathlib.Data.Fintype.Card Mathlib.GroupTheory.Perm.Basic Mathlib.Logic.Relation Mathlib.Tactic.Push
++ lake build
+✔ [814/829] Built CernyPartial (1.9s)
+✔ [815/829] Built BlockBound (723ms)
+✔ [816/829] Built Labelled (637ms)
+✔ [817/829] Built Five (701ms)
+✔ [818/829] Built Star (786ms)
+✔ [819/829] Built Extension (935ms)
+✔ [820/829] Built Kernels (635ms)
+✔ [821/829] Built RankBound (923ms)
+✔ [822/829] Built Ideals (766ms)
+✔ [823/829] Built Point (831ms)
+✔ [824/829] Built Accounting (766ms)
+✔ [825/829] Built Joint (931ms)
+✔ [826/829] Built Saving (1.1s)
+✔ [827/829] Built Extrema (1.4s)
+✔ [828/829] Built Fast (863ms)
+Build completed successfully (829 jobs).
+Checked the axiom lists of all 209 targets.
++ lake env leanchecker --fresh --verbose Saving
+replaying Saving with --fresh
++ lake env leanchecker --fresh --verbose Five
+replaying Five with --fresh
++ lake env leanchecker --fresh --verbose Fast
+replaying Fast with --fresh
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+Verification complete. The Lake manifest is unchanged.

@@ -1,0 +1,14 @@
+/tmp/
+/verification/.lake/
+/.ruff_cache/
+__pycache__/
+*.pyc
+/manuscript/*.aux
+/manuscript/*.bbl
+/manuscript/*.blg
+/manuscript/*.log
+/manuscript/*.out
+/manuscript/*.pdf
+/manuscript/authors-*.tex
+/manuscript/declarations-*.tex
+/manuscript/responsibility.tex

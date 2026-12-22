@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=28mm,bottom=29mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage[scaled=.95]{inconsolata}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,xurl}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{inkblue}{RGB}{19,62,107}
+\usepackage[unicode,colorlinks,allcolors=inkblue,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\newif\ifFull\Fulltrue
+\input{notation}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={},
+ pdfkeywords={synchronizing automaton, reset threshold, orbital graph, transitive permutation group}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\MainKeywords}[1]{\par\smallskip\noindent\textbf{Keywords.} #1.}
+\title{\bfseries\LARGE \PaperTitle}
+\author{}
+\date{}
+\IfFileExists{authors-journal.tex}{\input{authors-journal}}{}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\IfFileExists{authors-journal.tex}{\maketitle}{%
+  \begin{center}\LARGE\bfseries \PaperTitle\end{center}}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{body}
+\IfFileExists{declarations-journal.tex}{\input{declarations-journal}}{}
+\begin{samepage}
+\section*{AI Disclosure}
+\input{disclosure}\par
+\end{samepage}
+\bibliographystyle{abbrvurl}
+{\small\bibliography{references}}
+\end{document}

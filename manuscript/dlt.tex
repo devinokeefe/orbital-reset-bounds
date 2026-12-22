@@ -1,0 +1,45 @@
+\documentclass[runningheads,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,xurl}
+\usepackage{lmodern,microtype}
+% LNCS defines \qed but leaves proof endings to the author.
+\newif\ifDisplayEnd
+\providecommand{\qedhere}{\global\DisplayEndtrue\quad\qed}
+\AddToHook{env/proof/end}{\ifDisplayEnd\global\DisplayEndfalse\else\qed\fi}
+\usepackage[unicode,hidelinks]{hyperref}
+\newif\ifFull\Fullfalse
+\input{notation}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={}}
+\newcommand{\MainKeywords}[1]{\keywords{Synchronizing automata \and Reset thresholds \and Defect one \and Orbital graphs \and Transitive permutation groups}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title{\texorpdfstring{Quadratic Reset Bounds\\via Directed Orbital Graphs}{\PaperTitle}}
+\titlerunning{Quadratic reset bounds via directed orbital graphs}
+\author{}
+\authorrunning{}
+\institute{}
+\IfFileExists{authors-dlt.tex}{\input{authors-dlt}}{}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{body}
+\IfFileExists{declarations-dlt.tex}{\input{declarations-dlt}}{}
+\begin{samepage}
+\section*{Declaration of use of Generative AI}
+\input{disclosure}\label{end:main}\par
+\end{samepage}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\clearpage
+\appendix
+% Keep appendix destinations distinct on older LNCS/hyperref combinations.
+\renewcommand{\theHsection}{app.\Alph{section}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\section{Proof of Proposition~\ref{prop:fivecount}}\label{app:extrema}
+\input{extrema}
+\qed
+\input{counting}
+\input{examples}
+\end{document}

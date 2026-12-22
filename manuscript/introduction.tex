@@ -1,0 +1,76 @@
+\section{Introduction}
+
+A reset word maps every state of a deterministic complete automaton to the same state. The automaton is \emph{synchronizing} if such a word exists. Its \emph{reset threshold} $\rt(\Aut)$ is the length of a shortest one. The \Cerny{} conjecture asks whether $(n-1)^2$ is always enough on $n$ states \cite[Remark~3]{CPR71}. The classical examples attaining this value \cite{Cerny64} use just two letters, an $n$-cycle and a map of rank $n-1$. The conjecture holds in the presence of an $n$-cycle among the letters \cite{Dubuc98}. We ask what happens when the rank restriction is retained but moving between states may require several different permutations.
+
+The \emph{rank} of a letter is the size of its image and its \emph{defect} is $n$ minus its rank. We call a nonbijective letter \emph{singular}. Our first result concerns the class in item D6 of Volkov's list \cite{VolkovList}.
+
+\begin{theorem}\label{thm:main}
+Let $\Aut$ be a synchronizing automaton on $n\ge3$ states. Suppose its permutation letters generate a transitive group and each singular letter has defect one. Then
+\begin{equation}\label{eq:B}
+ \rt(\Aut)\le B(n):=1+n+(n-3)\bigl(n-1+\floor{n/2}\bigr).
+\end{equation}
+Moreover, as $n$ tends to infinity,
+\begin{equation}\label{eq:asymp}
+ \rt(\Aut)\le \tfrac32 n^2-\tfrac12 n\log_2 n+O(n).
+\end{equation}
+\end{theorem}
+
+A letter of defect one has just one nonsingleton fibre, of size two. More generally, a letter with exactly one nonsingleton fibre is called a \emph{one-point singular} \cite{RS24}. We allow the size of that fibre to vary with the letter.
+
+\begin{theorem}\label{thm:rank}
+Let $\Aut$ be a synchronizing automaton on $n\ge3$ states whose permutation letters generate a transitive group. Suppose each singular letter has exactly one nonsingleton fibre. If the minimum letter rank is $r\ge2$, then
+\begin{equation}\label{eq:F}
+ \rt(\Aut)\le F(n,r):=r+2+(r-2)\bigl(n+\floor{(r-1)/2}\bigr).
+\end{equation}
+In particular $\rt(\Aut)\le(n-1)^2$ for $r\le(\sqrt3-1)n$.
+\end{theorem}
+
+Taking $r=n-1$ gives~\eqref{eq:B}. Rank one gives an immediate reset. The class in Theorem~\ref{thm:rank} allows different kernel types $(k,1,\ldots,1)$ in the same alphabet, with no restriction on the number of letters. \ifFull Sections~\ref{sec:reset} and~\ref{sec:collective} give sufficient conditions\else Section~\ref{sec:reset} gives a sufficient condition\fi{} for including other kernel types.
+
+There is a second parameter of interest. Let $d$ be the diameter of the directed graph with an arc $x\to xa$ for each state $x$ and each permutation letter $a$. This measures the cost of moving one point, whereas the Cayley diameter of the group measures the cost of prescribing the whole permutation.
+
+\begin{theorem}\label{thm:diam}
+Under the hypotheses of Theorem~\ref{thm:rank}, if $d\le\lceil(2n+2)/5\rceil$, then $\rt(\Aut)\le(n-1)^2$. In general,
+\begin{equation}\label{eq:asympd}
+ \rt(\Aut)=O\bigl(nd(1+\log(n/d))\bigr).
+\end{equation}
+In particular the bound is subquadratic for $d=o(n)$.
+\end{theorem}
+
+\paragraph{Previous bounds.}
+The averaging method of Rystsov \cite{Rystsov95} gives a bound in terms of the Cayley diameter even for unrestricted singular letters \cite[Theorem~2]{Zhu24}. For a representation-theoretic refinement see \cite[Theorem~9.2]{ACS17}. For defect one, Zhu \cite[Theorem~4]{Zhu24} obtained a quadratic bound independent of this diameter, with leading coefficient $2$. An online Lean project \cite{DS26} reports a coefficient of $29/16$. Table~\ref{tab:bounds} compares these bounds and a bound of Borisov with~\eqref{eq:B}. For background see \cite{Szykula26,Volkov22}.
+
+\begin{table}[htbp]
+\centering
+\caption{Bounds for Theorem~\ref{thm:main}. Rows two and three are online results.}\label{tab:bounds}
+\ifFull\medskip\fi
+\small
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\toprule
+Source & Range & Upper bound \\
+\midrule
+Zhu \cite{Zhu24} & $n\ge3$ & $2n^2-7n+7$\\
+Borisov \cite{Borisov26} & $n\ge4$ & $2n^2-8n+9$\\
+Online Lean project \cite{DS26} & $n\ge3$ & $\floor{(29n^2-100n+104)/16}$\\
+Theorem~\ref{thm:main} & $n\ge3$ & $1+n+(n-3)(n-1+\floor{n/2})$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For even $n$, $B(n)=(3n^2-9n+8)/2$, and for odd $n$, $B(n)=(3n^2-10n+11)/2$. Substitution gives a strict improvement over the other three entries for every $n\ge5$. At $n=3$ we obtain $4$. At $n=4$ we obtain $10$, whereas Borisov gives $9$.
+
+\ifFull
+Another restriction is to require all singular letters to be idempotents of defect one. In this case Rystsov \cite{Rystsov00} obtained $2(n-1)^2$ even without transitivity. For a regular permutation group, meaning a transitive group with trivial point stabilizers, he proved the \Cerny{} bound \cite{Rystsov22}. Neither idempotence nor regularity is needed here.
+\fi
+
+For one singular letter of arbitrary defect with just one nonsingleton fibre, Rystsov and Szyku{\l}a \cite[Sections~6--7]{RS24} use the relation from missing outputs to the multiple output. For a strongly connected terminal relation they obtain $2(n-1)(n-2)+1$. We use the same relation for several letters, handle disconnected terminal graphs and retain the minimum rank in the estimate. For a primitive group and one defect-one letter, Borisov \cite{Borisov26} gives $1+(n-2)(D+n-2)$, where $D$ is the larger of the two directed eccentricities of the missing and double outputs. In particular $D\le d$. Our estimate~\eqref{eq:asympd} allows imprimitivity and uses a different dependence on the diameter.
+
+\paragraph{The counting argument.}
+A defect-one letter yields an arc from its missing output to its double output. If a permutation word moves the arc across the boundary of a set, pointing inwards, prefixing the letter enlarges the preimage. This connects the extension method to the growth of directed graphs under permutations \cite{BV16,RS24,Zhu24}. The relevant length is the time to obtain strong connectivity inside the eventual weak components. We need not wait for every arc of the terminal graph to appear.
+
+Zhu counts the strong components and the sinks of their condensation \cite[Lemmas~19--22]{Zhu24}. Borisov also considers the reversed count with sources \cite{Borisov26}. Summing the two counts charges each strong component twice. Instead we count a component once, with one additional unit if it is a source or a sink, even if it is both. After the weak partition stabilizes, a source and a distinct sink must disappear as such at each unfinished step. The key is that even if both disappear into the same new component, the decrease still pays for both. At step $n-1$ the potential is at most $n$.
+
+The online project \cite{DS26} studies the refinement of a preorder defined by membership tests. It gives the connected radius $\floor{(7n-10)/4}$ and counts separately the sizes at which a union of blocks may occur. We use the latter observation as well. Theorem~\ref{thm:radius} gives the connected radius $n-2+\floor{n/2}$\ifFull{} and yields a shorter test for the preorder\fi. We use elementary state distinguishability to leave a union of blocks.
+
+Two refinements concern the cost of repeating an extension. In \ifFull Section\else Appendix\fi~\ref{sec:saving} we bound the total cost above a common cutoff by counting the sets with no entering arc. In Section~\ref{sec:diam} we exploit the fact that keeping the number of sources constant forces their union to grow whenever it is proper. We also show that a large strong component forces all strong components to become large within $d$ further steps. The same argument with the inequalities reversed controls the time needed to split blocks.
+

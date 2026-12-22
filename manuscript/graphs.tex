@@ -1,0 +1,104 @@
+\section{Growth of directed orbital graphs}\label{sec:graph}
+
+Let $\Gamma$ be a set of permutations of a set $Q$ of size $n\ge2$ generating a transitive group $G$. Actions are on the right, so $x(uv)=(xu)v$. We use words in $\Gamma^*$, including the empty word. Every element of $G$ is represented since $G$ is finite. We charge one unit per letter, with no free inverses.
+
+Fix a nonempty set $E$ of ordered pairs of distinct vertices. Define $D_i$ on $Q$ by taking the arcs
+\[
+  (pg,qg),\qquad (p,q)\in E,\quad g\in\Gamma^*,\quad |g|\le i.
+\]
+Write $D_\infty=\bigcup_{i\ge0}D_i$. Each orbit of $G$ on ordered pairs is an \emph{orbital}, so $D_\infty$ is a union of directed orbital graphs. Its weak components form a $G$-invariant partition $\Blocks$ into $b$ blocks of common size $m=n/b\ge2$. Here weak connectivity ignores orientation. The equal sizes follow from transitivity, and some block contains an arc. A part of a $G$-invariant partition is a \emph{block of imprimitivity}. A transitive group is \emph{primitive} if its only invariant partitions are the discrete and indiscrete ones. In that case $b=1$, as in the classical orbital criterion for primitivity \cite{Higman67,Sims67}.
+
+We seek the least $i$ for which each block of $\Blocks$ induces a strongly connected graph in $D_i$. Denote this index by $\rho$, provisionally allowing $\rho=\infty$.
+
+\begin{theorem}\label{thm:radius}
+Suppose some vertex has at least $h\ge1$ distinct predecessors in $E$. Then
+\begin{equation}\label{eq:R}
+ \rho \le R_h(n,b):=n-1+\floor{\frac{n-b(h+1)}2}.
+\end{equation}
+In particular $\rho\le n-1+\floor{n/2}-b$ for every nonempty $E$.
+\end{theorem}
+
+For comparison, Zhu's bound is $2n-3b-1$ when $m\ge3$, and $n$ when $m=2$ \cite[Lemmas~21--22]{Zhu24}. For $m\ge4$ the difference between the first bound and $R_1(n,b)$ is $\lceil n/2\rceil-2b$. We handle $m=2,3$ directly below. For a single initial arc with $D_{n-2}$ acyclic, Borisov \cite[Section~3]{Borisov26} already proves strong connectivity at $n-2+\floor{n/2}$. Theorem~\ref{thm:radius} gives this connected bound without the acyclicity assumption.
+
+\begin{lemma}\label{lem:weak}
+The weak partition of $D_i$ is $\Blocks$ for $i\ge n-b-1$. In $D_{n-1}$ each vertex has indegree at least $h$ and outdegree at least one.
+\end{lemma}
+\begin{proof}
+For the weak partition we give the elementary argument of \cite[Section~3]{Borisov26}. See also \cite[Lemmas~17--18]{Zhu24}. The arcs at step $i+1$ are the old arcs together with their images under the generators. Suppose two consecutive weak partitions coincide. Each generator then maps each part into a part. Its induced map on the parts is surjective, hence bijective. Thus it permutes the parts, and future arcs cannot join them. Until this happens the number of parts drops at every step, starting at most $n-1$.
+
+In the directed graph with arcs $x\to xa$ for $a\in\Gamma$, a shortest path between two vertices has length at most $n-1$. Move the common head of the $h$ arcs to any prescribed vertex along such a path. Their tails remain distinct. Moving a tail gives the outdegree assertion.
+\end{proof}
+
+Let $\scc_i$ be the set of strong components of $D_i$. Its condensation is the acyclic digraph obtained by contracting these components and discarding loops. Denote the sets of sources and sinks of the condensation by $\src_i$ and $\snk_i$, respectively. Put
+\begin{equation}\label{eq:phi}
+  \exts_i=\src_i\cup\snk_i,\qquad
+  \Phi_i=|\scc_i|+|\exts_i|.
+\end{equation}
+Once the weak partition is $\Blocks$, each block contributes at least two to $\Phi_i$. A block with more than one strong component contributes at least four, since it has a source and a distinct sink. Thus $\Phi_i=2b$ exactly when $i\ge\rho$.
+
+\begin{lemma}\label{lem:min}
+Suppose that the weak partition of $D_i$ is $\Blocks$ and $i<\rho$. At least one smallest source of $D_i$ fails to be a source of $D_{i+1}$ with the same vertex set. The same holds for smallest sinks.
+\end{lemma}
+\begin{proof}
+Let $U$ be the union of the sources of minimum cardinality $s$. This is a nonempty proper subset of $Q$, since an unfinished block has a component that is not a source. Transitivity supplies $a\in\Gamma$ and $x\notin U$ with $xa\in U$. Let $C$ be the source containing $xa$.
+
+If $C$ persists as a source, $Ca^{-1}$ is closed under predecessors in $D_i$. Indeed, an arc entering $Ca^{-1}$ from outside would yield one entering $C$ in $D_{i+1}$. Every nonempty predecessor-closed set contains an old source, by following incoming arcs in the condensation. As $|Ca^{-1}|=s$, it must itself be a minimum source. This contradicts $x\in Ca^{-1}$. Reversing all arcs proves the sink assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:drop}
+If the weak partition of $D_i$ is $\Blocks$ and $i<\rho$, then $\Phi_{i+1}\le\Phi_i-2$.
+\end{lemma}
+\begin{proof}
+Call an old member of $\exts_i$ lost if it is absent from $\exts_{i+1}$ as a vertex set. A component that stays unchanged cannot acquire a new source or sink status, since any arc joining it to the outside persists. A component of both types is a whole weak block, which stays intact by the hypothesis. Hence Lemma~\ref{lem:min} gives two distinct lost members.
+
+For each new strong component $C$ let $t$ count the old components in it and let $u$ count those belonging to $\exts_i$. The contribution to the decrease from $C$ is
+\[
+  t+u-1-\ind_{\exts_{i+1}}(C).
+\]
+For $t=1$ this is exactly the number of lost members in $C$. For $t\ge2$ all $u$ are lost and the displayed quantity is at least $u$. Summing gives the claim, including when a source and a sink merge with one another.
+\end{proof}
+
+\begin{proof}[\ProofTarget{Theorem~\ref{thm:radius}}]
+Starting at any $j$ with weak partition $\Blocks$, Lemma~\ref{lem:drop} and the lower bound $2b$ give
+\begin{equation}\label{eq:local}
+ \rho\le j+\floor{(\Phi_j-2b)/2}.
+\end{equation}
+Indeed, if the graph were still unfinished at the right-hand index, one more decrease would take the potential below $2b$.
+
+Set $j=n-1$. By Lemma~\ref{lem:weak} and the absence of loops, every source has at least $h+1$ vertices and every sink at least two. Each component contributes one to $\Phi_j$ or, if extremal, two. Its contribution is at most its size, with a saving of at least $h-1$ for each source. There is a source in each block. Hence $\Phi_j\le n-b(h-1)$, giving~\eqref{eq:R}.
+\end{proof}
+
+The weak partition hypothesis in Lemma~\ref{lem:drop} matters even with positive indegrees and outdegrees. On $\{1,\ldots,6\}$ take the generators $(1\,3\,5)(2\,4\,6)$ and $(1\,2)$. They act transitively. Take both arcs on each of the pairs $12,34,56$, and add $1\to3$. The next step adds $2\to3$ and $3\to5$. The three strong components remain, but the isolated third one becomes the last component of a directed path in the condensation. Thus $\Phi_0=6$ and $\Phi_1=5$.
+
+\subsection{Small blocks\ifFull{} and membership tests\fi}
+
+One can use both degrees. Suppose that in $E$ some vertex has at least $h\ge1$ distinct predecessors and a possibly different vertex has at least $h'\ge1$ distinct successors. In $D_{n-1}$ the minimum indegree is at least $h$ and the minimum outdegree at least $h'$. If $m<h+h'+2$, then $\rho\le n-1$. Indeed, an unfinished block would need disjoint components of sizes at least $h+1$ and $h'+1$. This covers $m=2,3$. Otherwise, in each unfinished block the source and sink save at least $(h-1)+(h'-1)$ units in the estimate of $\Phi_{n-1}$. A finished block contributes $2\le m-(h-1)-(h'-1)$. Thus~\eqref{eq:local} gives
+\[
+  \rho\le n-1+\floor{b(m-h-h')/2}.
+\]
+
+\begin{proposition}\label{prop:five}
+If $m=h+h'+3$, then $\rho\le n-1+b$. In particular this holds for $m=5$ by taking $h=h'=1$, and in that case equality is possible for every $b\ge1$.
+\end{proposition}
+\begin{proof}
+At time $n-1$ each unfinished block has room for just one source and one sink. Thus there are at most $b$ sources of size $h+1$. At later steps a source of this size contains an earlier source and hence equals it. Whenever such sources exist, the graph is unfinished and Lemma~\ref{lem:min} removes at least one of them. In parallel the same holds for sinks of size $h'+1$. After $b$ steps an unfinished block would need at least $(h+2)+(h'+2)>m$ vertices. \ifFull Section\else Appendix\fi~\ref{sec:sharp} gives the promised examples.
+\end{proof}
+
+\ifFull
+For a set $T\subseteq Q$, consider the preorder
+\[
+ x\preceq_i y \quad\Longleftrightarrow\quad
+ \text{for all }g\in\Gamma^*\text{ with }|g|\le i,\quad xg\in T\ \Longrightarrow\ yg\in T.
+\]
+Let $x\sim y$ mean that $xg$ and $yg$ agree on membership in $T$ for every $g\in\Gamma^*$.
+
+\begin{corollary}\label{cor:test}
+If $\sim$ has $k\ge2$ classes, then $\preceq_i$ equals $\sim$ for $i\ge k-2+\floor{k/2}$.
+\end{corollary}
+\begin{proof}
+The classes carry an induced transitive action by permutations and $T$ is a union of classes. For $x\not\sim y$ start with the single arc from the class of $x$ to that of $y$. Some translated arc crosses the cut defined by $T$, in one direction or the other. The terminal weak block containing this arc therefore meets both sides. By Theorem~\ref{thm:radius} it is strongly connected by the stated time. An arc leaving the classes in $T$ witnesses $x\not\preceq_i y$.
+\end{proof}
+
+This improves the bound $\floor{(7k-10)/4}$ in \cite{DS26} for $k\ge5$. With one class there is nothing to distinguish.
+\fi
+

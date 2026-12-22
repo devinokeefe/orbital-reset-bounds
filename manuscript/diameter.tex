@@ -1,0 +1,101 @@
+\section{Bounds from the directed diameter}\label{sec:diam}
+
+Let $d$ be the directed diameter of the action of $\Gamma$ on $Q$. Thus $1\le d\le n-1$. We use two partitions that evolve in opposite directions. Strong components grow as we add arcs. Classes of states agreeing on all short membership tests shrink as we allow longer tests. Transitivity propagates a change in either partition within $d$ more steps.
+
+\begin{lemma}\label{lem:point}
+For $d\le i<\rho$, the number of strong components strictly decreases from $D_i$ to $D_{i+1}$. In particular $\rho\le i+|\scc_i|-b$ for $i\ge d$.
+\end{lemma}
+\begin{proof}
+Otherwise the strong partition is unchanged. Every generator maps each strong component into a strong component at the next step. As in Lemma~\ref{lem:weak}, the induced maps on the parts are permutations. If all arcs of $E$ lie within parts, so do all arcs of $D_\infty$, contrary to $i<\rho$. Take an arc of $E$ crossing parts and move its head to a vertex of a source of the condensation of $D_i$ in at most $d$ letters. Its tail remains outside that part, giving an entering arc in $D_i$, a contradiction.
+\end{proof}
+
+Write $c_i=|\scc_i|$, $e_i=|\exts_i|$ and let $w_i$ be the number of weak components of $D_i$.
+
+\begin{proposition}\label{prop:joint}
+For any nonempty $E$,
+\begin{equation}\label{eq:joint}
+ \rho\le d+\floor{(2n-4b)/3}.
+\end{equation}
+If some vertex has at least $h\ge2$ distinct predecessors in $E$, then also
+\begin{equation}\label{eq:jointstar}
+ \rho\le d+\floor{(n-b(h+1))/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each new extremal component contains an old extremal component, by following predecessors or successors. Distinct new components are disjoint, so $e_{i+1}\le e_i$.
+
+For $d\le i<\rho$, the sum $\Phi_i+w_i$ drops by at least two. Indeed, if the weak partition changes, $w_i$ and $c_i$ both drop, by Lemma~\ref{lem:point}. Otherwise the weak partition is final and Lemma~\ref{lem:drop} applies. Thus $\Phi_i+w_i+c_i$ drops by at least three. At time $d$ the minimum indegree and outdegree are positive. As in Theorem~\ref{thm:radius}, $\Phi_d\le n$, and $w_d\le e_d$, giving
+\[
+  \Phi_d+w_d+c_d\le 2\Phi_d\le 2n.
+\]
+At completion the sum is $4b$. This proves~\eqref{eq:joint}.
+
+For $h\ge2$, the minimum indegree at time $d$ is at least $h$. Counting a saving of $h-1$ in each \emph{current} weak component gives $\Phi_d+w_d\le n-(h-2)w_d\le n-(h-2)b$. The final value is $3b$, proving~\eqref{eq:jointstar}.
+\end{proof}
+
+For many values of $b$ one can do better by examining a step in which just two strong components merge. The following bound needs no prior stabilization of the weak partition.
+
+\begin{proposition}\label{prop:fivecount}
+For $n\ge3$ and every nonempty $E$,
+\begin{equation}\label{eq:fivecount}
+ \rho+b\le d+\floor{(3n-2)/5}.
+\end{equation}
+\end{proposition}
+\ifFull
+\begin{proof}
+\input{extrema}
+\end{proof}
+\else
+The proof in Appendix~\ref{app:extrema} shows that if the strong component count drops by just one, either the extremal counts must pay for a second loss or the direct estimate in Lemma~\ref{lem:point} suffices.
+\fi
+
+\begin{proposition}\label{prop:rounds}
+For $1\le k\le\floor{\log_2 m}$ put $T_k=2d+(k-1)(d+1)$. Then
+\begin{equation}\label{eq:rounds}
+ \rho\le T_k+b\floor{m/2^k}-b\le T_k+\floor{n/2^k}-b.
+\end{equation}
+In particular for $k=\floor{\log_2 m}$ we have $\rho\le T_k$.
+\end{proposition}
+\begin{proof}
+The smallest strong component at time $i+d$ is at least as large as the largest one at time $i$. Indeed, move a vertex of the latter to a vertex of the former in at most $d$ steps. The word maps the entire old component injectively into the new one.
+
+Every vertex of $D_d$ has an incoming arc, so there is a directed cycle of length at least two. Thus at $T_1=2d$ all strong components have size at least two. Inductively, if all have size at least $2^k$ at $T_k$ and the graph is unfinished, Lemma~\ref{lem:point} produces a component of size at least $2^{k+1}$ one step later. Within $d$ further steps this lower bound holds everywhere. If the graph has already finished, all components have size $m$. Thus at $T_k$ all sizes are at least $2^k$ for every $k$ in the stated range. At most $\floor{m/2^k}$ fit in one block. Lemma~\ref{lem:point} gives~\eqref{eq:rounds}, with $\floor{m/2^k}=1$ for the last $k$.
+\end{proof}
+
+Let $\ell(S)$ be the shortest length producing a split in Lemma~\ref{lem:split}, with $\ell(S)=0$ if $S$ already splits a block. We continue to assume synchronization and balance.
+
+\begin{lemma}\label{lem:halves}
+For nonnegative integers $p,t$ with $(p+2)2^t>b$, every nonempty proper set $S$ satisfies
+\[
+  \ell(S)\le p+d+t(d+1).
+\]
+\end{lemma}
+\begin{proof}
+Consider the agreement partitions in Lemma~\ref{lem:split} and denote their smallest and largest class sizes at step $i$ by $a_i,A_i$. Then $A_{i+d}\le a_i$. Indeed, a permutation word of length at most $d$ can send a point of a largest later class to a point of a smallest earlier one. Prepending this word to tests of length at most $i$ shows that the whole later class maps into the earlier one. Also $a_{i+1}\le A_i/2$ at a strict refinement, since some old class splits.
+
+If $\ell(S)>p+d+t(d+1)$, then through this index refinement is strict and every class is a union of blocks. There are at least $p+2$ classes at step $p$. Hence $A_{p+d}\le n/(p+2)$, and after $t$ further intervals of length $d+1$ the maximum is at most $n/((p+2)2^t)<m$, a contradiction.
+\end{proof}
+
+\begin{proof}[\ProofTarget{Theorem~\ref{thm:diam}}]
+Work under the more general hypotheses of Theorem~\ref{thm:balanced}. A middle extension costs at most $\rho+1+\ell(S)\le \rho+b$. By~\eqref{eq:fivecount} this is at most $n$ if $d\le\lceil(2n+2)/5\rceil$. The same conclusion follows from~\eqref{eq:joint} if $3d\le n+b+2$, or from~\eqref{eq:jointstar} if $h\ge2$ and $2d\le n+b(h-1)+1$. In each case $\rt(\Aut)\le r+2+(r-2)n\le(n-1)^2$.
+
+For arbitrary $d$ put $v=\floor{\log_2(n/d)}$. We claim
+\begin{equation}\label{eq:budget}
+ \rho+1+\ell(S)\le 4d+1+v(d+1).
+\end{equation}
+If $b\le d$, then $2^v\le m$ and $\ell(S)\le b-1$. For $v\ge1$ use~\eqref{eq:rounds} with $k=v$ and $n/2^v<2d$. If $v=0$ use $\rho\le d+n-b$ and $n<2d$.
+
+If $b>d$, then $k=\floor{\log_2 m}\le v$ and $\rho\le T_k$. Since $b2^k\le n<d2^{v+1}$, Lemma~\ref{lem:halves} with $p=d$ and $t=v+1-k$ gives $\ell(S)\le 2d+(v+1-k)(d+1)$. Adding $T_k+1$ proves~\eqref{eq:budget}.
+
+Consequently
+\begin{equation}\label{eq:fast}
+ \rt(\Aut)\le r+2+(r-2)\bigl(4d+1+v(d+1)\bigr).
+\end{equation}
+One can even replace the first $r$ in~\eqref{eq:fast} by $\min(r,d)$, since any fixed tail reaches the missing state in at most $d$ letters. Equation~\eqref{eq:fast} implies~\eqref{eq:asympd}. For $d=o(n)$ use $(1+\log x)/x\to0$ as $x=n/d\to\infty$.
+\end{proof}
+
+\ifFull
+For $b=1$ with arcs from defect-one letters, the condition $d\le\lceil(2n+2)/5\rceil$ makes $D_{n-1}$ strongly connected. The graph of all defect-one words of length at most $n$, with arcs from missing to double outputs, contains $D_{n-1}$. This places the automaton in class A9 of \cite{VolkovList}. In particular every set of size $s\ge1$ is reachable with $n(n-s)$ letters or fewer \cite[Lemmas~2 and~3]{CV24}, by at most $n-s$ surjective extensions of length at most $n$.
+
+A local consequence concerns images missing few states. Let $S$ have size $n-u$ with $1\le u<m$. Under~\eqref{eq:enter} alone, one can map $Q$ into $S$ with $O\bigl(ud(1+\log u)\bigr)$ letters. Indeed, when the complement has size $j\le u$, set $k=1+\floor{\log_2 j}$. At $T_k$ every strong component has size greater than $j$, by the proof of Proposition~\ref{prop:rounds} if $2^k\le m$, and otherwise by completion at $T_{k-1}$. Thus the set cannot be initial and an extension costs at most $T_k+1$. There are at most $u$ steps. For initial arcs from defect-one letters the image is exactly $S$, by the same argument as for complete reachability. Neither balance nor synchronization is required here.
+\fi

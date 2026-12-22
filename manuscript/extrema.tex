@@ -1,0 +1,17 @@
+Write $s_i=|\src_i|$ and $t_i=|\snk_i|$. We need the following observation about each of the three families $\src_i,\snk_i,\exts_i$. For a generator $a$, or for the identity, the map $C\mapsto C'$ defined by $Ca\subseteq C'$ sends the old strong components onto the new ones. Its image on each indicated family covers the corresponding new family. For example, the inverse image of a new source is predecessor-closed in $D_i$ and contains an old source. The sink assertion follows by reversal, and the union assertion follows from both. In particular $s_i,t_i,e_i$ are nonincreasing.
+
+If one of these families keeps its cardinality, each such map restricts to a bijection from the old family to the new one. The new union of vertices then contains the old union and all its generator images. If the old union is nonempty and proper, the new one must be strictly larger by transitivity. For the identity map this means that the new family contains, inside its components, at least one more old component than the old family did.
+
+Set
+\[
+ P_i=3c_i+e_i+s_i+t_i,\qquad W_i=\min\{5c_i,P_i\}.
+\]
+We show that $W_i$ drops by at least five whenever $d\le i<\rho$. The term $5c_i$ does so by Lemma~\ref{lem:point}. If $e_i=c_i$ then $P_i\ge5c_i$ and this suffices. Suppose $e_i<c_i$. If $c_i$ drops by at least two then $P_i$ drops by at least six. It remains to consider a single merger of two components. We show that $e_i+s_i+t_i$ drops by at least two.
+
+\begin{itemize}
+\item If $e_i$ stays constant, $s_i$ must decrease. Otherwise both the sources and the extremal components correspond bijectively under each map above. So too do the sinks that are not sources, by taking the set difference. These two disjoint families, the sources and the sinks that are not sources, both have nonempty proper vertex unions since there is a nonextremal component. Each union must grow. A single merger cannot supply an extra component to both. Reversal shows that $t_i$ also decreases.
+\item If $e_i$ drops by one, $s_i$ and $t_i$ cannot both stay constant. Otherwise the union of the extremal components contains its old vertex set and all its generator images, so must grow. But each old extremal component still lies in a new one. The single merger must join two old extremal components to account for the drop in $e_i$, leaving their union unchanged.
+\item A larger drop in $e_i$ suffices by itself.
+\end{itemize}
+
+At time $d$ we have $\Phi_d\le n$. If $e_d<c_d$, at least one source is not a sink and at least one sink is not a source. Thus $s_d+t_d\le 2e_d-2$, giving $W_d\le 3\Phi_d-2\le3n-2$. If $e_d=c_d$, every component has at least two vertices, so $W_d\le5\floor{n/2}\le 3n-2$ for $n\ge3$. At completion $W_\rho=5b$. This proves~\eqref{eq:fivecount} when $\rho\ge d$. Otherwise $b\le\floor{n/2}\le\floor{(3n-2)/5}$ suffices.

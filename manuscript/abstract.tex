@@ -1,0 +1,8 @@
+Let the permutation letters of a synchronizing automaton on $n\ge3$ states generate a transitive group. If each remaining letter has rank $n-1$, we bound the reset threshold by
+\[
+  1+n+(n-3)\bigl(n-1+\floor{n/2}\bigr).
+\]
+Counting the sets that require long extensions gives the stronger asymptotic upper bound $\tfrac32n^2-\tfrac12 n\log_2 n+O(n)$. We also allow each singular letter to have one nonsingleton fibre of arbitrary size. In this class the \Cerny{} bound holds if the minimum letter rank is at most $(\sqrt3-1)n$ or the directed diameter $d$ of the permutation action on states is at most $\lceil(2n+2)/5\rceil$. The reset bound is subquadratic for $d=o(n)$.
+
+The proof bounds the word length needed for strong connectivity inside the weak components of a union of directed orbital graphs. We count each strong component once and give it one extra unit if it is a source or a sink. After the weak partition stabilizes this count drops by at least two at every unfinished step. For $b$ weak components of size five we obtain the sharp length $6b-1$. The main inequalities are formalized in Lean~4.
+\MainKeywords{Synchronizing automata, reset thresholds, defect one, orbital graphs, transitive permutation groups}

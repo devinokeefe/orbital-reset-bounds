@@ -1,0 +1,54 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
++ lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
++ lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Group.Subgroup.Lattice Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Union Mathlib.Data.Fintype.Card Mathlib.GroupTheory.Perm.Basic Mathlib.Logic.Relation Mathlib.Tactic.Push
++ lake build
+✔ [814/829] Built CernyPartial (7.6s)
+✔ [815/829] Built BlockBound (6.1s)
+✔ [816/829] Built Labelled (5.5s)
+✔ [817/829] Built Five (5.6s)
+✔ [818/829] Built Star (5.8s)
+✔ [819/829] Built Extension (5.1s)
+✔ [820/829] Built Kernels (6.3s)
+✔ [821/829] Built RankBound (6.6s)
+✔ [822/829] Built Ideals (6.2s)
+✔ [823/829] Built Point (6.2s)
+✔ [824/829] Built Accounting (5.4s)
+✔ [825/829] Built Joint (5.5s)
+✔ [826/829] Built Saving (5.5s)
+✔ [827/829] Built Extrema (5.7s)
+✔ [828/829] Built Fast (4.0s)
+Build completed successfully (829 jobs).
+Checked the axiom lists of all 209 targets.
++ lake env leanchecker --fresh --verbose Saving
+replaying Saving with --fresh
++ lake env leanchecker --fresh --verbose Five
+replaying Five with --fresh
++ lake env leanchecker --fresh --verbose Fast
+replaying Fast with --fresh
+Nanoda reference revision: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+Checker binary SHA-256: 8ae16b53a2506c9dee1fb3ff29832c542a06c2228e10c7f83f958e19eaa40038
++ lake env leanexport Saving Five Fast -- <209 audited theorems>
+Export SHA-256: 4685fda399df38ab347405fad81686eb9cb6f67ff8d875749ad655d56d0de624
+Checked 7578 declarations with no errors
+Matched the names of 209 independently checked targets in .lake\independent\statements.txt
+Negative control rejected the export as expected on propext
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+Verification complete. The Lake manifest is unchanged.

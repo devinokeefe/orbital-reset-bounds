@@ -1,0 +1,27 @@
+Python 3.12.3
+Every rank-two example on 3 to 140 states has reset threshold 4.
+Binary layers k=1..6, b=1..5 have point diameter 2b-1 and radius b(k+1)-1.
+Two double-fibre letters give threshold t(t-1)/2+1 for t=3,...,9.
+Balanced example has four states, two blocks and minimum reset length 3.
+Potential decreases by one before weak stabilization in the six-state example.
+Odd examples have radius n for n = 5,7,...,101.
+For b = 1,...,30 the layer examples have radius 6b-1 and synchronize.
+For b = 2,...,30 the first split costs b-1 and two f steps give an extension of length 3b.
+Cyclic, rank-two and constant-letter tests passed for n=3,...,60.
+Five-point layers passed for b=1,...,16.
+Nonsynchronizing example correctly rejected.
+Preorders n=1: total=1, asymmetric-pair=0, coded sets=0, equality cases=0
+Preorder transitions n=1: candidates=0, transitive=0, drop five=0, one merge with interior=0
+Preorders n=2: total=4, asymmetric-pair=2, coded sets=2, equality cases=2
+Preorder transitions n=2: candidates=2, transitive=2, drop five=2, one merge with interior=0
+Preorders n=3: total=29, asymmetric-pair=24, coded sets=60, equality cases=18
+Preorder transitions n=3: candidates=30, transitive=25, drop five=20, one merge with interior=0
+Preorders n=4: total=355, asymmetric-pair=340, coded sets=1564, equality cases=98
+Preorder transitions n=4: candidates=541, transitive=415, drop five=154, one merge with interior=15
+Preorders n=5: total=6942, asymmetric-pair=6890, coded sets=52070, equality cases=470
+Preorder transitions n=5: candidates=13459, transitive=9957, drop five=1575, one merge with interior=769
+Graph n=2, generator sets=1 {'steps': 2, 'tight drop': 2, 'same SCC count': 0, 'one merger': 2, 'several mergers': 0, 'joint absorption': 2, 'growths': 3, 'disconnected': 0, 'max radius': 1}
+Graph n=3, generator sets=28 {'steps': 1158, 'tight drop': 684, 'same SCC count': 0, 'one merger': 684, 'several mergers': 474, 'joint absorption': 1158, 'growths': 1764, 'disconnected': 0, 'max radius': 2}
+DFA n=3 {'all one-point tested': 6468, 'witnesses checked': 6468, 'all one-point sync': 6468, 'sync disconnected': 0, 'max threshold': 4}
+Graph n=4, generator sets=210 {'steps': 521604, 'tight drop': 285624, 'same SCC count': 384, 'one merger': 286008, 'several mergers': 235212, 'joint absorption': 519012, 'growths': 859950, 'disconnected': 900, 'max radius': 3, 'post-diameter steps': 96, 'post-diameter weak mergers': 0}
+DFA n=4 {'all one-point tested': 4054260, 'witnesses checked': 4046100, 'all one-point sync': 4046100, 'sync disconnected': 123840, 'max threshold': 9, 'balanced extra tested': 1447200, 'balanced extra sync': 1439520, 'correctly rejected': 8160, 'all one-point nonsync': 8160, 'balanced extra nonsync': 7680}

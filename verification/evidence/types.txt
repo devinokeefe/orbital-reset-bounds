@@ -1,0 +1,1623 @@
+Theorem types only. Nanoda pretty-printer, without its proof suppression markers.
+
+theorem Orbital.cuts_no_closed_family.{u_1} :
+  forall {α : Type u_1} [inst._@.Accounting.1140904517._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {j : Nat},
+  LE.le (Orbital.permLetters P) A → (forall {R : Nat},
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E R) → Orbital.Sync A → Orbital.Balanced A
+      (Orbital.finalWeak P E) →
+  (forall (X : Finset (Finset α)),
+  Finset.Nonempty X → LE.le X (Orbital.Reach.cuts (Orbital.strong P E j)) → (forall (T : Finset α),
+    Membership.mem X T → (forall (a : α → α),
+    Membership.mem A a → Eq (Finset.card (Orbital.pre a T)) (Finset.card T) → Membership.mem X
+      (Orbital.pre a T))) →
+  False))
+
+theorem Orbital.exit_cuts.{u_1} :
+  forall {α : Type u_1} [inst._@.Accounting.1710246256._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {S : Finset α},
+  LE.le (Orbital.permLetters P) A → (forall {R : Nat},
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E R) → Orbital.Sync A → Orbital.Balanced A
+      (Orbital.finalWeak P E) →
+  (forall (j : Nat),
+  LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt (Finset.card S) (Fintype.card α) → Exists
+    (fun (f : α → α) =>
+    And
+      (Orbital.Short A
+        (Finset.card
+          (Finset.filter (fun (T : Finset α) => Eq (Finset.card T) (Finset.card S))
+            (Orbital.Reach.cuts (Orbital.strong P E j)))) f)
+      (And (Eq (Finset.card (Orbital.pre f S)) (Finset.card S))
+        (Not (Orbital.Reach.Initial (Orbital.strong P E j) (Orbital.pre f S)))))))
+
+theorem Orbital.Reach.spent_step.{u_1} :
+  forall {α : Type u_1} [inst._@.Accounting.3579617836._hygCtx._hyg.3 : Fintype α] (G : Orbital.Reach α) (k : Nat),
+  Eq
+    (HAdd.hAdd (Orbital.Reach.spent G k)
+      (Finset.card (Finset.filter (fun (T : Finset α) => Eq (Finset.card T) k) (Orbital.Reach.cuts G))))
+    (Orbital.Reach.spent G (HAdd.hAdd k (OfNat.ofNat 1)))
+
+theorem Orbital.reset_bound_cutoff.{u_1} :
+  forall {α : Type u_1} [inst._@.Accounting.3236450582._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α},
+  Orbital.Entering A E → Orbital.TransOn P → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) →
+  (forall (j : Nat),
+  Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And
+        (Orbital.Short A
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 1)))
+              (HMul.hMul (HSub.hSub (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 2))
+                (HAdd.hAdd j (OfNat.ofNat 1)))) (Finset.card (Orbital.Reach.cuts (Orbital.strong P E j)))) f)
+        (forall (x : α), Eq (f x) z))))))
+
+theorem Orbital.finalWeak_shift.{u_1} :
+  forall {α : Type u_1} [inst._@.BlockBound.1286454137._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {j : Nat} {f : α → α},
+  Orbital.Short (Orbital.permLetters P) j f → (forall {x y : α},
+  Orbital.Reach.rel (Orbital.finalWeak P E) x y → Orbital.Reach.rel (Orbital.finalWeak P E) (f x) (f y))
+
+theorem Orbital.finalWeak_card.{u_1} :
+  forall {α : Type u_1} [inst._@.BlockBound.375858088._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)},
+  Orbital.TransOn P → (forall (E : α → α → Prop) (x y : α),
+  Eq (Finset.card (Orbital.Reach.block (Orbital.finalWeak P E) x))
+    (Finset.card (Orbital.Reach.block (Orbital.finalWeak P E) y)))
+
+theorem Orbital.Reach.dvd_initial.{u_1} :
+  forall {α : Type u_1} [inst._@.BlockBound.1198000414._hygCtx._hyg.3 : Fintype α] (W : Orbital.Reach α) {m : Nat},
+  (forall (C : Finset α), Membership.mem (Orbital.Reach.blocks W) C → Eq (Finset.card C) m) → (forall {S :
+      Finset α},
+  Orbital.Reach.Initial W S → Dvd.dvd m (Finset.card S))
+
+theorem Orbital.weak_equipartition.{u_1} :
+  forall {α : Type u_1} [inst._@.BlockBound.1716333634._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop},
+  Orbital.TransOn P → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → Exists
+    (fun (m : Nat) =>
+    And (LE.le (OfNat.ofNat 2) m)
+      (And (Eq (Fintype.card α) (HMul.hMul (Orbital.components P E) m))
+        (forall (C : Finset α),
+        Membership.mem (Orbital.Reach.blocks (Orbital.finalWeak P E)) C → Eq (Finset.card C) m)))
+
+theorem Orbital.grow_counted.{u_1} :
+  forall {α : Type u_1} [inst._@.BlockBound.2991968062._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → LE.le E (Orbital.defects A) → Exists
+      (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → (forall {m : Nat},
+  (forall (C : Finset α), Membership.mem (Orbital.Reach.blocks (Orbital.finalWeak P E)) C → Eq (Finset.card C) m) →
+  (forall {S : Finset α},
+  LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt (Finset.card S) (Fintype.card α) → Exists
+    (fun (i : Nat) =>
+    Exists
+      (fun (f : α → α) =>
+      And (Orbital.Short A i f)
+        (And (Eq (Finset.card (Orbital.pre f S)) (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1)))
+          (LE.le
+            (HAdd.hAdd
+              (HMul.hMul (HDiv.hDiv (HSub.hSub (Finset.card S) (OfNat.ofNat 1)) m)
+                (HSub.hSub (Orbital.components P E) (OfNat.ofNat 1))) i)
+            (HAdd.hAdd (HMul.hMul (HDiv.hDiv (Finset.card S) m) (HSub.hSub (Orbital.components P E) (OfNat.ofNat 1)))
+              (HAdd.hAdd (Orbital.radius P E) (OfNat.ofNat 1)))))))))
+
+theorem Orbital.reset_bound_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.BlockBound.3895645143._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → LE.le E (Orbital.defects A) → Exists
+      (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → LE.le (OfNat.ofNat 3) (Fintype.card α) → Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And (Orbital.Short A (Orbital.componentBound (Fintype.card α) (Orbital.components P E)) f)
+        (forall (x : α), Eq (f x) z)))
+
+theorem Orbital.componentBound_le :
+  forall {n b : Nat},
+  LE.le (OfNat.ofNat 3) n → LE.le (OfNat.ofNat 1) b → LE.le (HMul.hMul (OfNat.ofNat 2) b) n → LE.le
+    (Orbital.componentBound n b) (Orbital.bound n)
+
+theorem Orbital.Reach.mem_block.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.777135083._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) {x y : α},
+  Iff (Membership.mem (Orbital.Reach.block R x) y) (And (Orbital.Reach.rel R x y) (Orbital.Reach.rel R y x))
+
+theorem Orbital.Reach.self_block.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3707916882._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) (x : α),
+  Membership.mem (Orbital.Reach.block R x) x
+
+theorem Orbital.Reach.mem_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1932291887._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {C : Finset α},
+  Iff (Membership.mem (Orbital.Reach.blocks R) C) (Exists (fun (x : α) => Eq (Orbital.Reach.block R x) C))
+
+theorem Orbital.Reach.block_mem.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.212404509._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) (x : α),
+  Membership.mem (Orbital.Reach.blocks R) (Orbital.Reach.block R x)
+
+theorem Orbital.Reach.rev_rev.{u_1} :
+  forall {α : Type u_1} (R : Orbital.Reach α), Eq (Orbital.Reach.rev (Orbital.Reach.rev R)) R
+
+theorem Orbital.Reach.rev_block.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.287680718._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) (x : α),
+  Eq (Orbital.Reach.block (Orbital.Reach.rev R) x) (Orbital.Reach.block R x)
+
+theorem Orbital.Reach.rev_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3587465131._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Eq (Orbital.Reach.blocks (Orbital.Reach.rev R)) (Orbital.Reach.blocks R)
+
+theorem Orbital.Reach.block_nonempty.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3617586563._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {C : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → Finset.Nonempty C
+
+theorem Orbital.Reach.block_eq.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.986495619._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) {x : α}
+    {C : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → Membership.mem C x → Eq (Orbital.Reach.block R x) C
+
+theorem Orbital.Reach.unique.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.607357091._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {C D : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → Membership.mem (Orbital.Reach.blocks R) D → (forall {x : α},
+  Membership.mem C x → Membership.mem D x → Eq C D)
+
+theorem Orbital.Reach.sum_card.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.145994826._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Eq (Finset.sum (Orbital.Reach.blocks R) (fun (C : Finset α) => Finset.card C)) (Fintype.card α)
+
+theorem Orbital.Reach.upper.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.4105984753._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  LE.le (Orbital.Reach.potential R) (Fintype.card α)
+
+theorem Orbital.Reach.has_source.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2295320759._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {U : Finset α},
+  Finset.Nonempty U → Orbital.Reach.Initial R U → Exists
+    (fun (C : Finset α) => And (Membership.mem (Orbital.Reach.sources R) C) (LE.le C U))
+
+theorem Orbital.Reach.source_change.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3442889821._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α)
+    {P : Set (Equiv.Perm α)},
+  Orbital.TransOn P → Orbital.Reach.Shift R S P → Not (Orbital.Reach.Symm R) → Exists
+    (fun (C : Finset α) =>
+    And (Membership.mem (Orbital.Reach.sources R) C) (Not (Membership.mem (Orbital.Reach.sources S) C)))
+
+theorem Orbital.Reach.mem_inside.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3619149391._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {C D : Finset α},
+  Iff (Membership.mem (Orbital.Reach.inside R D) C) (And (Membership.mem (Orbital.Reach.blocks R) C) (LE.le C D))
+
+theorem Orbital.Reach.inside_block.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1901192617._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {D : Finset α},
+  Membership.mem (Orbital.Reach.blocks S) D → (forall {x : α},
+  Membership.mem D x → Membership.mem (Orbital.Reach.inside R D) (Orbital.Reach.block R x)))
+
+theorem Orbital.Reach.inside_sum.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.413552837._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {D : Finset α},
+  Eq (Finset.sum (Orbital.Reach.inside R D) (fun (C : Finset α) => Orbital.Reach.mass R C))
+    (HAdd.hAdd (Finset.card (Orbital.Reach.inside R D)) (Finset.card (Orbital.Reach.endpoints R D)))
+
+theorem Orbital.Reach.base_mass.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.748512246._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {D : Finset α},
+  Membership.mem (Orbital.Reach.blocks S) D → LE.le (Orbital.Reach.mass S D)
+    (Finset.sum (Orbital.Reach.inside R D) (fun (C : Finset α) => Orbital.Reach.mass R C)))
+
+theorem Orbital.Reach.one_loss.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1215704164._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {D A : Finset α},
+  Membership.mem (Orbital.Reach.blocks S) D → Orbital.Reach.Lost R S A → LE.le A D → LE.le
+    (HAdd.hAdd (Orbital.Reach.mass S D) (OfNat.ofNat 1))
+    (Finset.sum (Orbital.Reach.inside R D) (fun (C : Finset α) => Orbital.Reach.mass R C)))
+
+theorem Orbital.Reach.local_mass.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3657804752._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {A B D : Finset α},
+  Membership.mem (Orbital.Reach.blocks S) D → Orbital.Reach.Lost R S A → Orbital.Reach.Lost R S B → Ne A B →
+  LE.le
+    (HAdd.hAdd (HAdd.hAdd (Orbital.Reach.mass S D) (ite (LE.le A D) (OfNat.ofNat 1) (OfNat.ofNat 0)))
+      (ite (LE.le B D) (OfNat.ofNat 1) (OfNat.ofNat 0)))
+    (Finset.sum (Orbital.Reach.inside R D) (fun (C : Finset α) => Orbital.Reach.mass R C)))
+
+theorem Orbital.Reach.fibers.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1881025694._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall (f : Finset α → Nat),
+  Eq
+    (Finset.sum (Orbital.Reach.blocks S)
+      (fun (D : Finset α) => Finset.sum (Orbital.Reach.inside R D) (fun (C : Finset α) => f C)))
+    (Finset.sum (Orbital.Reach.blocks R) (fun (C : Finset α) => f C)))
+
+theorem Orbital.Reach.count_once.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.790496763._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {C : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → Eq
+    (Finset.sum (Orbital.Reach.blocks S) (fun (D : Finset α) => ite (LE.le C D) (OfNat.ofNat 1) (OfNat.ofNat 0)))
+    (OfNat.ofNat 1))
+
+theorem Orbital.Reach.lose_two.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2558723019._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {A B : Finset α},
+  Orbital.Reach.Lost R S A → Orbital.Reach.Lost R S B → Ne A B → LE.le
+    (HAdd.hAdd (Orbital.Reach.potential S) (OfNat.ofNat 2)) (Orbital.Reach.potential R))
+
+theorem Orbital.Reach.bad_source.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3810061944._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → Orbital.Reach.Fixed R S → (forall {A : Finset α},
+  Membership.mem (Orbital.Reach.sources R) A → Not (Membership.mem (Orbital.Reach.sources S) A) → And
+    (Orbital.Reach.Lost R S A) (Not (Orbital.Reach.Initial (Orbital.Reach.rev R) A)))
+
+theorem Orbital.Reach.drop.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1385434920._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → Orbital.Reach.Fixed R S → (forall {P : Set (Equiv.Perm α)},
+  Orbital.TransOn P → Orbital.Reach.Shift R S P → Not (Orbital.Reach.Symm R) → LE.le
+    (HAdd.hAdd (Orbital.Reach.potential S) (OfNat.ofNat 2)) (Orbital.Reach.potential R))
+
+theorem Orbital.Reach.initial_of_symm.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2976101221._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Orbital.Reach.Symm R → (forall {C : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Initial R C)
+
+theorem Orbital.Reach.symmetric_mass.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.4176595732._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Orbital.Reach.Symm R → Eq (Orbital.Reach.potential R)
+    (HMul.hMul (Finset.card (Orbital.Reach.blocks R)) (OfNat.ofNat 2))
+
+theorem Orbital.Reach.lower.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3510535531._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → Orbital.Reach.Symm S → LE.le
+    (HMul.hMul (Finset.card (Orbital.Reach.blocks S)) (OfNat.ofNat 2)) (Orbital.Reach.potential R)
+
+theorem Orbital.Reach.card_le.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3005986202._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → LE.le (Finset.card (Orbital.Reach.blocks S)) (Finset.card (Orbital.Reach.blocks R))
+
+theorem Orbital.Reach.extends_back.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3362839841._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → LE.le (Finset.card (Orbital.Reach.blocks R)) (Finset.card (Orbital.Reach.blocks S)) →
+  Orbital.Reach.Symm S → Orbital.Reach.Extends S R
+
+theorem Orbital.Short.weaken.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {n : Nat} {f : α → α},
+  Orbital.Short A n f → Orbital.Short A (HAdd.hAdd n (OfNat.ofNat 1)) f
+
+theorem Orbital.Short.mono.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {n m : Nat} {f : α → α},
+  Orbital.Short A n f → LE.le n m → Orbital.Short A m f
+
+theorem Orbital.Short.alphabet.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {n : Nat} {f : α → α} {B : Set (α → α)},
+  Orbital.Short A n f → LE.le A B → Orbital.Short B n f
+
+theorem Orbital.Short.letter.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {f : α → α},
+  Membership.mem A f → Orbital.Short A (OfNat.ofNat 1) f
+
+theorem Orbital.Short.concat.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {n m : Nat} {f : α → α} {g : α → α},
+  Orbital.Short A n f → Orbital.Short A m g → Orbital.Short A (HAdd.hAdd n m) (Function.comp g f)
+
+theorem Orbital.Short.front.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {n : Nat} {f : α → α},
+  Orbital.Short A (HAdd.hAdd n (OfNat.ofNat 1)) f → Or (Eq f id)
+    (Exists
+      (fun (a : α → α) =>
+      And (Membership.mem A a)
+        (Exists (fun (g : α → α) => And (Orbital.Short A n g) (Eq f (Function.comp g a))))))
+
+theorem Orbital.Short.to_list.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {n : Nat} {f : α → α},
+  Orbital.Short A n f → Exists
+    (fun (w : List (α → α)) =>
+    And (LE.le (List.length w) n)
+      (And (forall (a : α → α), Membership.mem w a → Membership.mem A a)
+        (forall (p : α), Eq (List.foldl (fun (x : α) (a : α → α) => a x) p w) (f p))))
+
+theorem Orbital.Short.bij.{u_1} :
+  forall {α : Type u_1} {n : Nat} {f : α → α} {P : Set (Equiv.Perm α)},
+  Orbital.Short (Orbital.permLetters P) n f → Function.Bijective f
+
+theorem Orbital.reach_all.{u_1} :
+  forall {α : Type u_1} {P : Set (Equiv.Perm α)} [inst._@.CernyPartial.82705609._hygCtx._hyg.26 : Fintype α],
+  Orbital.TransOn P → (forall (x y : α),
+  Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short (Orbital.permLetters P) (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) f) (Eq (f x) y)))
+
+theorem Orbital.edge_mono.{u_1} :
+  forall {α : Type u_1} {n m : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  LE.le n m → LE.le (Orbital.edge P E n) (Orbital.edge P E m)
+
+theorem Orbital.strong_mono.{u_1} :
+  forall {α : Type u_1} {n m : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  LE.le n m → Orbital.Reach.Extends (Orbital.strong P E n) (Orbital.strong P E m)
+
+theorem Orbital.weak_mono.{u_1} :
+  forall {α : Type u_1} {n m : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  LE.le n m → Orbital.Reach.Extends (Orbital.weak P E n) (Orbital.weak P E m)
+
+theorem Orbital.strong_weak.{u_1} :
+  forall {α : Type u_1} {n : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  Orbital.Reach.Extends (Orbital.strong P E n) (Orbital.weak P E n)
+
+theorem Orbital.weak_symm.{u_1} :
+  forall {α : Type u_1} {n : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  Orbital.Reach.Symm (Orbital.weak P E n)
+
+theorem Orbital.edge_shift.{u_1} :
+  forall {α : Type u_1} {n : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop} (a : Equiv.Perm α),
+  Membership.mem P a → (forall {x y : α},
+  Orbital.edge P E n x y → Orbital.edge P E (HAdd.hAdd n (OfNat.ofNat 1)) (DFunLike.coe a x) (DFunLike.coe a y))
+
+theorem Orbital.strong_shift.{u_1} :
+  forall {α : Type u_1} {n : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  Orbital.Reach.Shift (Orbital.strong P E n) (Orbital.strong P E (HAdd.hAdd n (OfNat.ofNat 1))) P
+
+theorem Orbital.weak_shift.{u_1} :
+  forall {α : Type u_1} {n : Nat} {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  Orbital.Reach.Shift (Orbital.weak P E n) (Orbital.weak P E (HAdd.hAdd n (OfNat.ofNat 1))) P
+
+theorem Orbital.close_le.{u_1} :
+  forall {α : Type u_1} {e : α → α → Prop} {R : Orbital.Reach α},
+  LE.le e (Orbital.Reach.rel R) → Orbital.Reach.Extends (Orbital.close e) R
+
+theorem Orbital.weak_le.{u_1} :
+  forall {α : Type u_1} {P : Set (Equiv.Perm α)} {E : α → α → Prop} {i : Nat} {R : Orbital.Reach α},
+  Orbital.Reach.Symm R → Orbital.Reach.Extends (Orbital.strong P E i) R → Orbital.Reach.Extends (Orbital.weak P E i)
+    R
+
+theorem Orbital.weak_stop.{u_1} :
+  forall {α : Type u_1} {P : Set (Equiv.Perm α)} {E : α → α → Prop} {i : Nat},
+  Orbital.Reach.Extends (Orbital.weak P E (HAdd.hAdd i (OfNat.ofNat 1))) (Orbital.weak P E i) → (forall (t : Nat),
+  Orbital.Reach.Extends (Orbital.weak P E t) (Orbital.weak P E i))
+
+theorem Orbital.weak_stable.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1522757416._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {i : Nat},
+  LE.le (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) i → (forall (t : Nat),
+  Orbital.Reach.Extends (Orbital.weak P E t) (Orbital.weak P E i))
+
+theorem Orbital.initial_close.{u_1} :
+  forall {α : Type u_1} {e : α → α → Prop} {C : Finset α},
+  (forall {{x y : α}}, Membership.mem C y → e x y → Membership.mem C x) → Orbital.Reach.Initial (Orbital.close e)
+    C
+
+theorem Orbital.twoEnded_weak.{u_1} :
+  forall {α : Type u_1} {P : Set (Equiv.Perm α)} {E : α → α → Prop} {i : Nat} {C : Finset α},
+  Orbital.Reach.twoEnded (Orbital.strong P E i) C → Orbital.Reach.Initial (Orbital.weak P E i) C
+
+theorem Orbital.strong_fixed.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.582903162._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {i : Nat},
+  LE.le (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) i → Orbital.Reach.Fixed (Orbital.strong P E i)
+    (Orbital.strong P E (HAdd.hAdd i (OfNat.ofNat 1)))
+
+theorem Orbital.extreme_size.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.292555050._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {i : Nat},
+  Orbital.TransOn P → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → LE.le
+      (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) i →
+  (forall (C : Finset α),
+  Membership.mem (Orbital.Reach.blocks (Orbital.strong P E i)) C → Orbital.Reach.Extreme (Orbital.strong P E i) C →
+  LE.le (OfNat.ofNat 2) (Finset.card C))
+
+theorem Orbital.strong_lower.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3939884379._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {i : Nat},
+  LE.le (HMul.hMul (Orbital.components P E) (OfNat.ofNat 2)) (Orbital.Reach.potential (Orbital.strong P E i))
+
+theorem Orbital.orbital_radius.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1487918648._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop},
+  Orbital.TransOn P → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → Orbital.Reach.Extends
+    (Orbital.weak P E (HSub.hSub (Fintype.card α) (OfNat.ofNat 1))) (Orbital.strong P E (Orbital.radius P E))
+
+theorem Orbital.mem_pre.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2942556463._hygCtx._hyg.3 : Fintype α] {S : Finset α} {f : α → α}
+    {p : α},
+  Iff (Membership.mem (Orbital.pre f S) p) (Membership.mem S (f p))
+
+theorem Orbital.pre_id.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2662169914._hygCtx._hyg.3 : Fintype α] (S : Finset α),
+  Eq (Orbital.pre id S) S
+
+theorem Orbital.pre_comp.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1413935216._hygCtx._hyg.3 : Fintype α] (g f : α → α)
+    (S : Finset α),
+  Eq (Orbital.pre (Function.comp g f) S) (Orbital.pre f (Orbital.pre g S))
+
+theorem Orbital.agree_symm.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {S : Finset α} {i : Nat}, Orbital.Reach.Symm (Orbital.agree A S i)
+
+theorem Orbital.agree_mono.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {S : Finset α} {i j : Nat},
+  LE.le i j → Orbital.Reach.Extends (Orbital.agree A S j) (Orbital.agree A S i)
+
+theorem Orbital.agree_stop.{u_1} :
+  forall {α : Type u_1} {A : Set (α → α)} {S : Finset α} {i : Nat},
+  Orbital.Reach.Extends (Orbital.agree A S i) (Orbital.agree A S (HAdd.hAdd i (OfNat.ofNat 1))) → (forall (j : Nat),
+  Orbital.Reach.Extends (Orbital.agree A S i) (Orbital.agree A S j))
+
+theorem Orbital.agree_two.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.471790306._hygCtx._hyg.3 : Fintype α] {S : Finset α}
+    (A : Set (α → α)),
+  LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt (Finset.card S) (Fintype.card α) → LE.le (OfNat.ofNat 2)
+    (Finset.card (Orbital.Reach.blocks (Orbital.agree A S (OfNat.ofNat 0))))
+
+theorem Orbital.pre_card_of_all.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.4035110928._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {S : Finset α} {i : Nat} {f : α → α} {W : Orbital.Reach α},
+  Orbital.Balanced A W → Orbital.Short A i f → (forall (g : α → α),
+    Orbital.Short A i g → Orbital.Reach.Initial W (Orbital.pre g S)) →
+  Eq (Finset.card (Orbital.pre f S)) (Finset.card S)
+
+theorem Orbital.eventually_split.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.575431772._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {S : Finset α} {W : Orbital.Reach α},
+  Orbital.Balanced A W → Orbital.Sync A → LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt (Finset.card S)
+      (Fintype.card α) →
+  Exists
+    (fun (i : Nat) =>
+    Exists (fun (f : α → α) => And (Orbital.Short A i f) (Not (Orbital.Reach.Initial W (Orbital.pre f S)))))
+
+theorem Orbital.short_split.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1011940404._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {S : Finset α} {W : Orbital.Reach α},
+  Orbital.Reach.Symm W → Orbital.Balanced A W → Orbital.Sync A → LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt
+      (Finset.card S) (Fintype.card α) →
+  Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HSub.hSub (Finset.card (Orbital.Reach.blocks W)) (OfNat.ofNat 1)) f)
+      (Not (Orbital.Reach.Initial W (Orbital.pre f S))))
+
+theorem Orbital.equal_size_split.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1729910499._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {S : Finset α} {i : Nat} {W : Orbital.Reach α},
+  Orbital.Balanced A W → Exists
+      (fun (f : α → α) => And (Orbital.Short A i f) (Not (Orbital.Reach.Initial W (Orbital.pre f S)))) →
+  Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A i f)
+      (And (Not (Orbital.Reach.Initial W (Orbital.pre f S))) (Eq (Finset.card (Orbital.pre f S)) (Finset.card S))))
+
+theorem Orbital.bij_pre_card.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2114714301._hygCtx._hyg.3 : Fintype α] {f : α → α},
+  Function.Bijective f → (forall (S : Finset α),
+  Eq (Finset.card (Orbital.pre f S)) (Finset.card S))
+
+theorem Orbital.rank_full.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3962788204._hygCtx._hyg.3 : Fintype α] {f : α → α},
+  Eq (Orbital.rank f) (Fintype.card α) → Function.Bijective f
+
+theorem Orbital.rank_one.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.3432777369._hygCtx._hyg.3 : Fintype α] {f : α → α},
+  Eq (HAdd.hAdd (Orbital.rank f) (OfNat.ofNat 1)) (Fintype.card α) → Exists
+    (fun (h : α) => Exists (fun (d : α) => Orbital.Signature f h d))
+
+theorem Orbital.rank_cases.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.4030029066._hygCtx._hyg.3 : Fintype α] {f : α → α},
+  LE.le (Fintype.card α) (HAdd.hAdd (Orbital.rank f) (OfNat.ofNat 1)) → Or (Function.Bijective f)
+    (Exists (fun (h : α) => Exists (fun (d : α) => Orbital.Signature f h d)))
+
+theorem Orbital.defect_exists.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.904384947._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)},
+  Orbital.Sync A → LE.le (OfNat.ofNat 2) (Fintype.card α) → (forall (a : α → α),
+    Membership.mem A a → LE.le (Fintype.card α) (HAdd.hAdd (Orbital.rank a) (OfNat.ofNat 1))) →
+  Exists (fun (h : α) => Exists (fun (d : α) => And (Orbital.defects A h d) (Ne h d)))
+
+theorem Orbital.defect_balanced.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.171414669._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    (P : Set (Equiv.Perm α)),
+  (forall (a : α → α),
+    Membership.mem A a → LE.le (Fintype.card α) (HAdd.hAdd (Orbital.rank a) (OfNat.ofNat 1))) →
+  (forall (i : Nat),
+  Orbital.Balanced A (Orbital.weak P (Orbital.defects A) i))
+
+theorem Orbital.grow_arc.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.4004131602._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {P : Set (Equiv.Perm α)} {E : α → α → Prop} {S : Finset α} {i : Nat},
+  LE.le (Orbital.permLetters P) A → LE.le E (Orbital.defects A) → (forall {x y : α},
+  Orbital.edge P E i x y → Not (Membership.mem S x) → Membership.mem S y → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd i (OfNat.ofNat 1)) f)
+      (Eq (Finset.card (Orbital.pre f S)) (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1)))))
+
+theorem Orbital.grow_split.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.4075077479._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {P : Set (Equiv.Perm α)} {E : α → α → Prop} {S : Finset α},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → LE.le E (Orbital.defects A) → Exists
+      (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Not (Orbital.Reach.Initial (Orbital.weak P E (HSub.hSub (Fintype.card α) (OfNat.ofNat 1))) S) → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd (Orbital.radius P E) (OfNat.ofNat 1)) f)
+      (Eq (Finset.card (Orbital.pre f S)) (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1))))
+
+theorem Orbital.grow.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1999647260._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {P : Set (Equiv.Perm α)} {E : α → α → Prop} {S : Finset α},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → LE.le E (Orbital.defects A) → Exists
+      (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.weak P E (HSub.hSub (Fintype.card α) (OfNat.ofNat 1))) → LT.lt
+      (OfNat.ofNat 0) (Finset.card S) →
+  LT.lt (Finset.card S) (Fintype.card α) → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (Orbital.budget (Fintype.card α)) f)
+      (Eq (Finset.card (Orbital.pre f S)) (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1))))
+
+theorem Orbital.grow_last.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.502399315._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {P : Set (Equiv.Perm α)} {S : Finset α},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → (forall {p q : α},
+  Orbital.defects A p q → Eq (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1)) (Fintype.card α) → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (Fintype.card α) f) (Eq (Finset.card (Orbital.pre f S)) (Fintype.card α))))
+
+theorem Orbital.reset_bound_balanced.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.1348624963._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {P : Set (Equiv.Perm α)} {E : α → α → Prop},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → LE.le E (Orbital.defects A) → Exists
+      (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.weak P E (HSub.hSub (Fintype.card α) (OfNat.ofNat 1))) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  Exists
+    (fun (f : α → α) =>
+    Exists (fun (z : α) => And (Orbital.Short A (Orbital.bound (Fintype.card α)) f) (forall (x : α), Eq (f x) z)))
+
+theorem Orbital.reset_bound_transitive_defect_one.{u_1} :
+  forall {α : Type u_1} [inst._@.CernyPartial.2566772838._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {P : Set (Equiv.Perm α)},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → (forall (a : α → α),
+    Membership.mem A a → LE.le (Fintype.card α) (HAdd.hAdd (Orbital.rank a) (OfNat.ofNat 1))) →
+  Orbital.Sync A → LE.le (OfNat.ofNat 3) (Fintype.card α) → Exists
+    (fun (w : List (α → α)) =>
+    And
+      (LE.le (List.length w)
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (Fintype.card α))
+          (HMul.hMul (HSub.hSub (Fintype.card α) (OfNat.ofNat 3))
+            (HAdd.hAdd (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) (HDiv.hDiv (Fintype.card α) (OfNat.ofNat 2))))))
+      (And (forall (a : α → α), Membership.mem w a → Membership.mem A a)
+        (Exists (fun (z : α) => forall (x : α), Eq (List.foldl (fun (x : α) (a : α → α) => a x) x w) z))))
+
+theorem Orbital.Entering.shift.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.3261819495._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {S : Finset α},
+  Orbital.Entering A E → LE.le (Orbital.permLetters P) A → (forall {i : Nat} {x y : α},
+  Orbital.edge P E i x y → Not (Membership.mem S x) → Membership.mem S y → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd i (OfNat.ofNat 1)) f) (LT.lt (Finset.card S) (Finset.card (Orbital.pre f S)))))
+
+theorem Orbital.Entering.cut.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.591301640._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {S : Finset α},
+  Orbital.Entering A E → LE.le (Orbital.permLetters P) A → (forall {i : Nat},
+  Not (Orbital.Reach.Initial (Orbital.strong P E i) S) → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd i (OfNat.ofNat 1)) f) (LT.lt (Finset.card S) (Finset.card (Orbital.pre f S)))))
+
+theorem Orbital.Entering.split.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.2230260967._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {S : Finset α},
+  Orbital.Entering A E → LE.le (Orbital.permLetters P) A → (forall {R : Nat},
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E R) → Not
+      (Orbital.Reach.Initial (Orbital.finalWeak P E) S) →
+  Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd R (OfNat.ofNat 1)) f) (LT.lt (Finset.card S) (Finset.card (Orbital.pre f S)))))
+
+theorem Orbital.Entering.last.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.2624198923._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H S : Finset α} {q : α},
+  Orbital.Entering A E → Orbital.TransOn P → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q → Eq
+      (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1)) (Fintype.card α) →
+  Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 1)) f)
+      (Eq (Orbital.pre f S) Finset.univ))
+
+theorem Orbital.balanced_of_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.1749422571._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    {W : Orbital.Reach α},
+  (forall (a : α → α),
+    Membership.mem A a → (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks W) C → Eq (Finset.card (Orbital.pre a C)) (Finset.card C))) →
+  Orbital.Balanced A W
+
+theorem Orbital.reset_bound_account.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.145380238._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α},
+  Orbital.Entering A E → Orbital.TransOn P → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q →
+  (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) →
+  (forall (cost limit : Nat) (u : Nat → Nat),
+  Monotone u → (forall (k : Nat), LE.le k (Fintype.card α) → LE.le (u k) limit) → (forall (S : Finset α),
+    LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt (Finset.card S) (Fintype.card α) → Exists
+      (fun (i : Nat) =>
+      Exists
+        (fun (f : α → α) =>
+        And (Orbital.Short A i f)
+          (And (LT.lt (Finset.card S) (Finset.card (Orbital.pre f S)))
+            (LE.le (HAdd.hAdd (u (Finset.card S)) i)
+              (HAdd.hAdd (u (HAdd.hAdd (Finset.card S) (OfNat.ofNat 1))) cost)))))) →
+  Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And
+        (Orbital.Short A
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 1)))
+              (HMul.hMul (HSub.hSub (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 2)) cost)) limit) f)
+        (forall (x : α), Eq (f x) z))))))
+
+theorem Orbital.Entering.counted.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.3786994069._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {S : Finset α},
+  Orbital.Entering A E → LE.le (Orbital.permLetters P) A → (forall {R : Nat},
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E R) → Or (Orbital.Sync A)
+      (Eq (Orbital.components P E) (OfNat.ofNat 1)) →
+  Orbital.Balanced A (Orbital.finalWeak P E) → (forall {m : Nat},
+  Eq (Fintype.card α) (HMul.hMul (Orbital.components P E) m) → (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks (Orbital.finalWeak P E)) C → Eq (Finset.card C) m) →
+  LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt (Finset.card S) (Fintype.card α) → Exists
+    (fun (i : Nat) =>
+    Exists
+      (fun (f : α → α) =>
+      And (Orbital.Short A i f)
+        (And (LT.lt (Finset.card S) (Finset.card (Orbital.pre f S)))
+          (LE.le
+            (HAdd.hAdd
+              (HMul.hMul (HDiv.hDiv (HSub.hSub (Finset.card S) (OfNat.ofNat 1)) m)
+                (HSub.hSub (Orbital.components P E) (OfNat.ofNat 1))) i)
+            (HAdd.hAdd (HMul.hMul (HDiv.hDiv (Finset.card S) m) (HSub.hSub (Orbital.components P E) (OfNat.ofNat 1)))
+              (HAdd.hAdd R (OfNat.ofNat 1)))))))))
+
+theorem Orbital.reset_bound_at.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.11278909._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α},
+  Orbital.Entering A E → Orbital.TransOn P → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q → Or
+      (Orbital.Sync A) (Eq (Orbital.components P E) (OfNat.ofNat 1)) →
+  Orbital.Balanced A (Orbital.finalWeak P E) → (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) →
+  (forall {R : Nat},
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E R) → Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And
+        (Orbital.Short A
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 1)))
+              (HMul.hMul (HSub.hSub (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 2))
+                (HAdd.hAdd R (OfNat.ofNat 1))))
+            (HPow.hPow (HSub.hSub (Orbital.components P E) (OfNat.ofNat 1)) (OfNat.ofNat 2))) f)
+        (forall (x : α), Eq (f x) z))))))
+
+theorem Orbital.reset_bound_entering.{u_1} :
+  forall {α : Type u_1} [inst._@.Extension.3772509425._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α},
+  Orbital.Entering A E → Orbital.TransOn P → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) → Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And (Orbital.Short A (Orbital.kernelBound (Fintype.card α) (Orbital.components P E) (Finset.card H)) f)
+        (forall (x : α), Eq (f x) z)))))
+
+theorem Orbital.kernelBound_le :
+  forall {n b h : Nat},
+  LE.le (OfNat.ofNat 3) n → LE.le (HMul.hMul (OfNat.ofNat 2) b) n → LE.le (OfNat.ofNat 1) h → LE.le
+    (Orbital.kernelBound n b h) (Orbital.componentBound n b)
+
+theorem Orbital.Reach.ends_rev.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.2779893022._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  Eq (Orbital.Reach.ends (Orbital.Reach.rev R)) (Orbital.Reach.ends R)
+
+theorem Orbital.Reach.mem_ends.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.350314930._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α) {C : Finset α},
+  Iff (Membership.mem (Orbital.Reach.ends R) C)
+    (And (Membership.mem (Orbital.Reach.blocks R) C) (Orbital.Reach.Extreme R C))
+
+theorem Orbital.Reach.ends_sub.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.4143404468._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  LE.le (Orbital.Reach.ends R) (Orbital.Reach.blocks R)
+
+theorem Orbital.Reach.ends_count.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.3280899211._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  Eq (Orbital.Reach.potential R)
+    (HAdd.hAdd (Finset.card (Orbital.Reach.blocks R)) (Finset.card (Orbital.Reach.ends R)))
+
+theorem Orbital.Reach.target_eq.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.955325656._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α)
+    {a : Equiv.Perm α},
+  (forall {{x y : α}}, Orbital.Reach.rel R x y → Orbital.Reach.rel S (DFunLike.coe a x) (DFunLike.coe a y)) →
+  (forall {C : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → (forall {x : α},
+  Membership.mem C x → Eq (Orbital.Reach.target S a C) (Orbital.Reach.block S (DFunLike.coe a x))))
+
+theorem Orbital.Reach.onto_sources.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.901219810._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α)
+    {a : Equiv.Perm α},
+  (forall {{x y : α}}, Orbital.Reach.rel R x y → Orbital.Reach.rel S (DFunLike.coe a x) (DFunLike.coe a y)) → LE.le
+    (Orbital.Reach.sources S) (Finset.image (Orbital.Reach.target S a) (Orbital.Reach.sources R))
+
+theorem Orbital.Reach.rev_target.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.3902649096._hygCtx._hyg.4 : Fintype α] (S : Orbital.Reach α)
+    (a : Equiv.Perm α),
+  Eq (Orbital.Reach.target (Orbital.Reach.rev S) a) (Orbital.Reach.target S a)
+
+theorem Orbital.Reach.onto_ends.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.1216386201._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α)
+    {a : Equiv.Perm α},
+  (forall {{x y : α}}, Orbital.Reach.rel R x y → Orbital.Reach.rel S (DFunLike.coe a x) (DFunLike.coe a y)) → LE.le
+    (Orbital.Reach.ends S) (Finset.image (Orbital.Reach.target S a) (Orbital.Reach.ends R))
+
+theorem Orbital.Reach.source_count.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.1208086358._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → LE.le (Finset.card (Orbital.Reach.sources S)) (Finset.card (Orbital.Reach.sources R))
+
+theorem Orbital.Reach.end_count.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.218468865._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → LE.le (Finset.card (Orbital.Reach.ends S)) (Finset.card (Orbital.Reach.ends R))
+
+theorem Orbital.Reach.contents_cost.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.2083252454._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall {F : Finset (Finset α)},
+  LE.le F (Orbital.Reach.blocks S) → LE.le
+    (HAdd.hAdd (Finset.card (Orbital.Reach.blocks S)) (Finset.card (Orbital.Reach.contents R S F)))
+    (HAdd.hAdd (Finset.card (Orbital.Reach.blocks R)) (Finset.card F)))
+
+theorem Orbital.Reach.grows.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.4176564353._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    (R S : Orbital.Reach α) {L F : Finset (Finset α)},
+  Orbital.TransOn P → Orbital.Reach.Extends R S → Orbital.Reach.Shift R S P → LE.le L (Orbital.Reach.blocks R) →
+  Finset.Nonempty L → LT.lt (Finset.card L) (Finset.card (Orbital.Reach.blocks R)) → (forall (a : Equiv.Perm α),
+    (forall {{x y : α}}, Orbital.Reach.rel R x y → Orbital.Reach.rel S (DFunLike.coe a x) (DFunLike.coe a y)) →
+    (forall (C : Finset α),
+    Membership.mem L C → Membership.mem F (Orbital.Reach.target S a C))) →
+  LT.lt (Finset.card L) (Finset.card (Orbital.Reach.contents R S F))
+
+theorem Orbital.Reach.only_sink.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.557627859._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  LT.lt (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.blocks R)) → Finset.Nonempty
+    (SDiff.sdiff (Orbital.Reach.ends R) (Orbital.Reach.sources R))
+
+theorem Orbital.Reach.one_sided.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.2261115267._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  LT.lt (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.blocks R)) → LT.lt
+    (Finset.card (Orbital.Reach.sources R)) (Finset.card (Orbital.Reach.ends R))
+
+theorem Orbital.Reach.some_source.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.2947954724._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  LT.lt (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.blocks R)) → Finset.Nonempty
+    (Orbital.Reach.sources R)
+
+theorem Orbital.Reach.sources_transport.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.1609235450._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α)
+    {a : Equiv.Perm α},
+  Eq (Finset.card (Orbital.Reach.sources R)) (Finset.card (Orbital.Reach.sources S)) → (forall {{x y : α}},
+    Orbital.Reach.rel R x y → Orbital.Reach.rel S (DFunLike.coe a x) (DFunLike.coe a y)) →
+  Eq (Finset.image (Orbital.Reach.target S a) (Orbital.Reach.sources R)) (Orbital.Reach.sources S)
+
+theorem Orbital.Reach.remainder_transport.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.524227473._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α)
+    {a : Equiv.Perm α},
+  Eq (Finset.card (Orbital.Reach.sources R)) (Finset.card (Orbital.Reach.sources S)) → Eq
+      (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.ends S)) →
+  (forall {{x y : α}}, Orbital.Reach.rel R x y → Orbital.Reach.rel S (DFunLike.coe a x) (DFunLike.coe a y)) →
+  (forall {C : Finset α},
+  Membership.mem (SDiff.sdiff (Orbital.Reach.ends R) (Orbital.Reach.sources R)) C → Membership.mem
+    (SDiff.sdiff (Orbital.Reach.ends S) (Orbital.Reach.sources S)) (Orbital.Reach.target S a C))
+
+theorem Orbital.Reach.separate_growth.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.729212701._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    (R S : Orbital.Reach α),
+  Orbital.TransOn P → Orbital.Reach.Extends R S → Orbital.Reach.Shift R S P → LT.lt
+      (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.blocks R)) →
+  Eq (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.ends S)) → Eq
+      (Finset.card (Orbital.Reach.sources R)) (Finset.card (Orbital.Reach.sources S)) →
+  LE.le (HAdd.hAdd (Finset.card (Orbital.Reach.blocks S)) (OfNat.ofNat 2)) (Finset.card (Orbital.Reach.blocks R))
+
+theorem Orbital.Reach.simultaneous_growth.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.290318119._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    (R S : Orbital.Reach α),
+  Orbital.TransOn P → Orbital.Reach.Extends R S → Orbital.Reach.Shift R S P → LT.lt
+      (Finset.card (Orbital.Reach.ends R)) (Finset.card (Orbital.Reach.blocks R)) →
+  Eq (Finset.card (Orbital.Reach.sources R)) (Finset.card (Orbital.Reach.sources S)) → Eq
+      (Finset.card (Orbital.Reach.sources (Orbital.Reach.rev R)))
+      (Finset.card (Orbital.Reach.sources (Orbital.Reach.rev S))) →
+  LE.le
+    (HAdd.hAdd (HAdd.hAdd (Finset.card (Orbital.Reach.blocks S)) (Finset.card (Orbital.Reach.ends R))) (OfNat.ofNat 1))
+    (HAdd.hAdd (Finset.card (Orbital.Reach.blocks R)) (Finset.card (Orbital.Reach.ends S)))
+
+theorem Orbital.Reach.weight_drop.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.3284795092._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    (R S : Orbital.Reach α),
+  Orbital.TransOn P → Orbital.Reach.Extends R S → Orbital.Reach.Shift R S P → LT.lt
+      (Finset.card (Orbital.Reach.blocks S)) (Finset.card (Orbital.Reach.blocks R)) →
+  LE.le (HAdd.hAdd (Orbital.Reach.weight S) (OfNat.ofNat 5)) (Orbital.Reach.weight R)
+
+theorem Orbital.Reach.weight_upper.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.4087916881._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  LE.le (OfNat.ofNat 3) (Fintype.card α) → LE.le (HAdd.hAdd (Orbital.Reach.weight R) (OfNat.ofNat 2))
+    (HMul.hMul (OfNat.ofNat 3) (Fintype.card α))
+
+theorem Orbital.Reach.weight_lower.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.3245393817._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  LE.le (HMul.hMul (OfNat.ofNat 5) (Orbital.Reach.potential R)) (HMul.hMul (OfNat.ofNat 2) (Orbital.Reach.weight R))
+
+theorem Orbital.PointDiameter.weight_total.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.2958474384._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d i : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  Not (Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E (HAdd.hAdd d i))) → LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd (Orbital.Reach.weight (Orbital.strong P E (HAdd.hAdd d (HAdd.hAdd i (OfNat.ofNat 1)))))
+        (HMul.hMul (OfNat.ofNat 5) (HAdd.hAdd i (OfNat.ofNat 1)))) (OfNat.ofNat 2))
+    (HMul.hMul (OfNat.ofNat 3) (Fintype.card α))
+
+theorem Orbital.PointDiameter.fifths.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.718928454._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  Orbital.Reach.Extends (Orbital.finalWeak P E)
+    (Orbital.strong P E
+      (HAdd.hAdd d
+        (HSub.hSub (HDiv.hDiv (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (Fintype.card α)) (OfNat.ofNat 2)) (OfNat.ofNat 5))
+          (Orbital.components P E))))
+
+theorem Orbital.reset_bound_point.{u_1} :
+  forall {α : Type u_1} [inst._@.Extrema.2851594739._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α} {d : Nat},
+  Orbital.Entering A E → Orbital.PointDiameter P d → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q → Or
+      (Orbital.Sync A) (Eq (Orbital.components P E) (OfNat.ofNat 1)) →
+  Orbital.Balanced A (Orbital.finalWeak P E) → (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  Or (LE.le (HMul.hMul (OfNat.ofNat 5) d) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Fintype.card α)) (OfNat.ofNat 6)))
+      (Or
+        (LE.le (HMul.hMul (OfNat.ofNat 3) d)
+          (HAdd.hAdd (HAdd.hAdd (Fintype.card α) (Orbital.components P E)) (OfNat.ofNat 2)))
+        (And (LE.le (OfNat.ofNat 2) (Finset.card H))
+          (LE.le (HMul.hMul (OfNat.ofNat 2) d)
+            (HAdd.hAdd
+              (HAdd.hAdd (Fintype.card α)
+                (HMul.hMul (Orbital.components P E) (HSub.hSub (Finset.card H) (OfNat.ofNat 1))))
+              (OfNat.ofNat 1))))) →
+  Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And (Orbital.Short A (HPow.hPow (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) (OfNat.ofNat 2)) f)
+        (forall (x : α), Eq (f x) z)))))
+
+theorem Orbital.labelled_point_cerny.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.Extrema.3837982086._hygCtx._hyg.4 : Fintype α] {d : Nat}
+    (δ : σ → α → α),
+  Orbital.PointRouting δ d → (forall (a : σ),
+    Or (Function.Bijective (δ a)) (Exists (fun (u : α) => Orbital.UniqueMultiple (δ a) u))) →
+  Exists (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  LE.le (HMul.hMul (OfNat.ofNat 5) d) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Fintype.card α)) (OfNat.ofNat 6)) →
+  Exists
+    (fun (w : List σ) =>
+    And (LE.le (List.length w) (HPow.hPow (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z)))
+
+theorem Orbital.PointDiameter.agree_card.{u_1} :
+  forall {α : Type u_1} [inst._@.Fast.2002435630._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {A : Set (α → α)} {d : Nat},
+  Orbital.PointDiameter P d → LE.le (Orbital.permLetters P) A → (forall (S : Finset α) (i : Nat) (x y : α),
+  LE.le (Finset.card (Orbital.Reach.block (Orbital.agree A S (HAdd.hAdd i d)) x))
+    (Finset.card (Orbital.Reach.block (Orbital.agree A S i) y)))
+
+theorem Orbital.PointDiameter.small_class.{u_1} :
+  forall {α : Type u_1} [inst._@.Fast.3063087168._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {A : Set (α → α)} {S : Finset α} {d i : Nat},
+  Orbital.PointDiameter P d → LE.le (Orbital.permLetters P) A → Not
+      (Orbital.Reach.Extends (Orbital.agree A S i) (Orbital.agree A S (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  (forall (x : α),
+  Exists
+    (fun (y : α) =>
+    LE.le
+      (HMul.hMul (Finset.card (Orbital.Reach.block (Orbital.agree A S (HAdd.hAdd (HAdd.hAdd i (OfNat.ofNat 1)) d)) x))
+        (OfNat.ofNat 2)) (Finset.card (Orbital.Reach.block (Orbital.agree A S i) y))))
+
+theorem Orbital.PointDiameter.split.{u_1} :
+  forall {α : Type u_1} [inst._@.Fast.2230260967._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {A : Set (α → α)} {S : Finset α} {d : Nat},
+  Orbital.PointDiameter P d → LE.le (Orbital.permLetters P) A → (forall {W : Orbital.Reach α},
+  Orbital.Reach.Symm W → Orbital.Balanced A W → Orbital.Sync A → (forall {m : Nat},
+  (forall (C : Finset α), Membership.mem (Orbital.Reach.blocks W) C → Eq (Finset.card C) m) → LT.lt (OfNat.ofNat 0)
+      (Finset.card S) →
+  LT.lt (Finset.card S) (Fintype.card α) → (forall (p t : Nat),
+  LT.lt (Fintype.card α) (HMul.hMul (HAdd.hAdd p (OfNat.ofNat 2)) (HMul.hMul m (HPow.hPow (OfNat.ofNat 2) t))) →
+  Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (HAdd.hAdd (HAdd.hAdd p d) (HMul.hMul t (HAdd.hAdd d (OfNat.ofNat 1)))) f)
+      (Not (Orbital.Reach.Initial W (Orbital.pre f S)))))))
+
+theorem Orbital.dyadic_block :
+  forall {m v : Nat},
+  LE.le (OfNat.ofNat 2) m → LT.lt m (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd v (OfNat.ofNat 1))) → Exists
+    (fun (t : Nat) =>
+    And (LT.lt t v)
+      (And (LE.le (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd t (OfNat.ofNat 1))) m)
+        (LT.lt m (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd t (OfNat.ofNat 2))))))
+
+theorem Orbital.PointDiameter.grow.{u_1} :
+  forall {α : Type u_1} [inst._@.Fast.1999647260._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {S : Finset α} {d : Nat},
+  Orbital.PointDiameter P d → Orbital.Entering A E → LE.le (Orbital.permLetters P) A → Exists
+      (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → LT.lt (OfNat.ofNat 0) (Finset.card S) → LT.lt
+      (Finset.card S) (Fintype.card α) →
+  (forall {v : Nat},
+  LT.lt (Fintype.card α) (HMul.hMul d (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd v (OfNat.ofNat 1)))) → Exists
+    (fun (f : α → α) =>
+    And (Orbital.Short A (Orbital.routeBudget d v) f) (LT.lt (Finset.card S) (Finset.card (Orbital.pre f S)))))
+
+theorem Orbital.reset_bound_fast.{u_1} :
+  forall {α : Type u_1} [inst._@.Fast.1278554259._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α} {d : Nat},
+  Orbital.Entering A E → Orbital.PointDiameter P d → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) →
+  (forall {v : Nat},
+  LT.lt (Fintype.card α) (HMul.hMul d (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd v (OfNat.ofNat 1)))) → Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And
+        (Orbital.Short A
+          (HAdd.hAdd
+            (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 1)))
+            (HMul.hMul (HSub.hSub (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 2))
+              (Orbital.routeBudget d v))) f) (forall (x : α), Eq (f x) z))))))
+
+theorem Orbital.labelled_fast.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.Fast.2721979686._hygCtx._hyg.4 : Fintype α] {q : α} {d : Nat}
+    (δ : σ → α → α),
+  Orbital.PointRouting δ d → (forall (a : σ),
+    Or (Function.Bijective (δ a)) (Exists (fun (u : α) => Orbital.UniqueMultiple (δ a) u))) →
+  (forall (a : σ),
+  Orbital.UniqueMultiple (δ a) q → Exists
+      (fun (w : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z)) →
+  (forall {v : Nat},
+  LT.lt (Fintype.card α) (HMul.hMul d (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd v (OfNat.ofNat 1)))) → Exists
+    (fun (w : List σ) =>
+    And
+      (LE.le (List.length w)
+        (HAdd.hAdd (HAdd.hAdd (Orbital.rank (δ a)) (OfNat.ofNat 2))
+          (HMul.hMul (HSub.hSub (Orbital.rank (δ a)) (OfNat.ofNat 2)) (Orbital.routeBudget d v))))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z)))))
+
+theorem Orbital.Reach.pairs_sub.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.2879925175._hygCtx._hyg.3 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  LE.le (Orbital.Reach.pairs S) (Orbital.Reach.pairs R)
+
+theorem Orbital.Reach.pairs_drop.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.2046828840._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  Orbital.TransOn P → Orbital.Reach.Shift R S P → Not (Orbital.Reach.Symm R) → Finset.Nonempty
+      (Orbital.Reach.pairs R) →
+  LT.lt (Finset.card (Orbital.Reach.pairs S)) (Finset.card (Orbital.Reach.pairs R))
+
+theorem Orbital.Reach.apart.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.577213778._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) {C D : Finset α},
+  Membership.mem (Orbital.Reach.blocks R) C → Membership.mem (Orbital.Reach.blocks R) D → Ne C D → Disjoint C D
+
+theorem Orbital.Reach.fills.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.2425038705._hygCtx._hyg.3 : Fintype α] (R W : Orbital.Reach α)
+    {B C : Finset α},
+  Membership.mem (Orbital.Reach.blocks W) B → Membership.mem (Orbital.Reach.blocks R) C → (forall (C : Finset α),
+    Orbital.Reach.twoEnded R C → Orbital.Reach.Initial W C) →
+  LE.le C B → Orbital.Reach.twoEnded R C → Eq C B
+
+theorem Orbital.Reach.count_pairs.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.1701076954._hygCtx._hyg.3 : Fintype α] (R W : Orbital.Reach α),
+  Orbital.Reach.Extends R W → Orbital.Reach.Symm W → (forall (C : Finset α),
+    Orbital.Reach.twoEnded R C → Orbital.Reach.Initial W C) →
+  (forall (B : Finset α), Membership.mem (Orbital.Reach.blocks W) B → Eq (Finset.card B) (OfNat.ofNat 5)) →
+  (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  LE.le (Finset.card (Orbital.Reach.pairs R)) (Finset.card (Orbital.Reach.blocks W))
+
+theorem Orbital.Reach.finished.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.2214237710._hygCtx._hyg.3 : Fintype α] (R W : Orbital.Reach α),
+  Orbital.Reach.Extends R W → Orbital.Reach.Symm W → (forall (C : Finset α),
+    Orbital.Reach.twoEnded R C → Orbital.Reach.Initial W C) →
+  (forall (B : Finset α), Membership.mem (Orbital.Reach.blocks W) B → LE.le (Finset.card B) (OfNat.ofNat 5)) →
+  (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 3)
+      (Finset.card C)) →
+  Orbital.Reach.Extends W R
+
+theorem Orbital.Reach.no_pair.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.262497614._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    (G : Nat → Orbital.Reach α) (t : Nat),
+  Orbital.TransOn P → (forall (j : Nat), Orbital.Reach.Shift (G j) (G (HAdd.hAdd j (OfNat.ofNat 1))) P) →
+  (forall (j : Nat), Orbital.Reach.Extends (G j) (G (HAdd.hAdd j (OfNat.ofNat 1)))) → (forall (j : Nat),
+    LE.le j t → Not (Orbital.Reach.Symm (G j))) →
+  (forall (j : Nat) (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks (G j)) C → Orbital.Reach.Extreme (G j) C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  LE.le (Finset.card (Orbital.Reach.pairs (G (OfNat.ofNat 0)))) t → (forall (C : Finset α),
+  Membership.mem (Orbital.Reach.sources (G t)) C → LE.le (OfNat.ofNat 3) (Finset.card C))
+
+theorem Orbital.radius_five.{u_1} :
+  forall {α : Type u_1} [inst._@.Five.4089978525._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop},
+  Orbital.TransOn P → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → (forall (B :
+        Finset α),
+    Membership.mem (Orbital.Reach.blocks (Orbital.finalWeak P E)) B → Eq (Finset.card B) (OfNat.ofNat 5)) →
+  Orbital.Reach.Extends (Orbital.finalWeak P E)
+    (Orbital.strong P E (HAdd.hAdd (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) (Orbital.components P E)))
+
+theorem Orbital.Reach.mem_cuts.{u_1} :
+  forall {α : Type u_1} [inst._@.Ideals.4222951939._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α) {S : Finset α},
+  Iff (Membership.mem (Orbital.Reach.cuts R) S)
+    (And (LT.lt (OfNat.ofNat 0) (Finset.card S))
+      (And (LT.lt (Finset.card S) (Fintype.card α)) (Orbital.Reach.Initial R S)))
+
+theorem Orbital.Reach.pure_source.{u_1} :
+  forall {α : Type u_1} [inst._@.Ideals.3328706222._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Not (Orbital.Reach.Symm R) → Exists
+    (fun (C : Finset α) =>
+    And (Membership.mem (Orbital.Reach.blocks R) C)
+      (And (Orbital.Reach.Initial R C) (Not (Orbital.Reach.Initial (Orbital.Reach.rev R) C))))
+
+theorem Orbital.Reach.potential_eq.{u_1} :
+  forall {α : Type u_1} [inst._@.Ideals.430858199._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Eq (Orbital.Reach.potential R)
+    (HAdd.hAdd (Finset.card (Orbital.Reach.blocks R)) (Finset.card (Orbital.Reach.extrema R)))
+
+theorem Orbital.Reach.code_subset.{u_1} :
+  forall {α : Type u_1} [inst._@.Ideals.768504780._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α)
+    {A B S T : Finset α},
+  Not (Orbital.Reach.Initial (Orbital.Reach.rev R) A) → Not (Orbital.Reach.Initial R B) → Membership.mem
+      (Orbital.Reach.cuts R) S →
+  Membership.mem (Orbital.Reach.cuts R) T → Eq (Orbital.Reach.cutCode R A B S) (Orbital.Reach.cutCode R A B T) →
+  LE.le S T
+
+theorem Orbital.Reach.cuts_bound.{u_1} :
+  forall {α : Type u_1} [inst._@.Ideals.4286078602._hygCtx._hyg.3 : Fintype α] (R : Orbital.Reach α),
+  Not (Orbital.Reach.Symm R) → LE.le (Finset.card (Orbital.Reach.cuts R))
+    (HPow.hPow (OfNat.ofNat 2) (HSub.hSub (Orbital.Reach.potential R) (OfNat.ofNat 4)))
+
+theorem Orbital.Reach.ends_mono.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.4117749085._hygCtx._hyg.4 : Fintype α] (R S : Orbital.Reach α),
+  Orbital.Reach.Extends R S → LE.le (HAdd.hAdd (Orbital.Reach.potential S) (Finset.card (Orbital.Reach.blocks R)))
+    (HAdd.hAdd (Orbital.Reach.potential R) (Finset.card (Orbital.Reach.blocks S)))
+
+theorem Orbital.fixed_at_pause.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.728657584._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {i : Nat},
+  Orbital.Reach.Extends (Orbital.weak P E (HAdd.hAdd i (OfNat.ofNat 1))) (Orbital.weak P E i) → Orbital.Reach.Fixed
+    (Orbital.strong P E i) (Orbital.strong P E (HAdd.hAdd i (OfNat.ofNat 1)))
+
+theorem Orbital.PointDiameter.extremes.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.554181692._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → (forall (C :
+      Finset α),
+  Membership.mem (Orbital.Reach.blocks (Orbital.strong P E d)) C → Orbital.Reach.Extreme (Orbital.strong P E d) C →
+  LE.le (OfNat.ofNat 2) (Finset.card C))
+
+theorem Orbital.PointDiameter.source_size.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.3384527957._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {H : Finset α} {q : α} {d : Nat},
+  Orbital.PointDiameter P d → Orbital.InStar E H q → (forall {C : Finset α},
+  Membership.mem (Orbital.Reach.sources (Orbital.strong P E d)) C → LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1))
+    (Finset.card C))
+
+theorem Orbital.PointDiameter.declines.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.364377764._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d i : Nat},
+  Orbital.PointDiameter P d → LE.le d i → Not
+      (Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E i)) →
+  And
+    (LT.lt (Finset.card (Orbital.Reach.blocks (Orbital.strong P E (HAdd.hAdd i (OfNat.ofNat 1)))))
+      (Finset.card (Orbital.Reach.blocks (Orbital.strong P E i))))
+    (LE.le
+      (HAdd.hAdd
+        (HAdd.hAdd (Orbital.Reach.potential (Orbital.strong P E (HAdd.hAdd i (OfNat.ofNat 1))))
+          (Finset.card (Orbital.Reach.blocks (Orbital.weak P E (HAdd.hAdd i (OfNat.ofNat 1)))))) (OfNat.ofNat 2))
+      (HAdd.hAdd (Orbital.Reach.potential (Orbital.strong P E i))
+        (Finset.card (Orbital.Reach.blocks (Orbital.weak P E i)))))
+
+theorem Orbital.PointDiameter.total.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.427846254._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → (forall {t : Nat},
+  Not (Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E (HAdd.hAdd d t))) → And
+    (LE.le (HAdd.hAdd (Orbital.components P E) (HAdd.hAdd t (OfNat.ofNat 1)))
+      (Finset.card (Orbital.Reach.blocks (Orbital.strong P E d))))
+    (LE.le
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (Orbital.components P E))
+        (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd t (OfNat.ofNat 1))))
+      (HAdd.hAdd (Orbital.Reach.potential (Orbital.strong P E d))
+        (Finset.card (Orbital.Reach.blocks (Orbital.weak P E d))))))
+
+theorem Orbital.PointDiameter.joint.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.1082015091._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Reach.Extends (Orbital.finalWeak P E)
+    (Orbital.strong P E
+      (HAdd.hAdd d
+        (HDiv.hDiv
+          (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Fintype.card α)) (HMul.hMul (OfNat.ofNat 4) (Orbital.components P E)))
+          (OfNat.ofNat 3))))
+
+theorem Orbital.PointDiameter.joint_star.{u_1} :
+  forall {α : Type u_1} [inst._@.Joint.501557010._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {H : Finset α} {q : α} {d : Nat},
+  Orbital.PointDiameter P d → Orbital.InStar E H q → LE.le (OfNat.ofNat 2) (Finset.card H) → Orbital.Reach.Extends
+    (Orbital.finalWeak P E)
+    (Orbital.strong P E
+      (HAdd.hAdd d
+        (HDiv.hDiv
+          (HSub.hSub (Fintype.card α) (HMul.hMul (Orbital.components P E) (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1))))
+          (OfNat.ofNat 2))))
+
+theorem Orbital.point_cerny_arith :
+  forall {n b h radius : Nat},
+  LE.le (OfNat.ofNat 3) n → LE.le (OfNat.ofNat 1) b → LE.le (HMul.hMul b (HAdd.hAdd h (OfNat.ofNat 1))) n → LE.le
+      (OfNat.ofNat 1) h →
+  LE.le (HAdd.hAdd radius b) n → LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HSub.hSub n h) (OfNat.ofNat 1)))
+        (HMul.hMul (HSub.hSub (HSub.hSub n h) (OfNat.ofNat 2)) (HAdd.hAdd radius (OfNat.ofNat 1))))
+      (HPow.hPow (HSub.hSub b (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+    (HPow.hPow (HSub.hSub n (OfNat.ofNat 1)) (OfNat.ofNat 2))
+
+theorem Orbital.UniqueMultiple.hit.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.3330623438._hygCtx._hyg.3 : Fintype α] {q : α} {f : α → α},
+  Orbital.UniqueMultiple f q → Not (Membership.mem (Orbital.holes f) q)
+
+theorem Orbital.UniqueMultiple.omits.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.2865998651._hygCtx._hyg.3 : Fintype α] {q : α} {f : α → α},
+  Orbital.UniqueMultiple f q → Finset.Nonempty (Orbital.holes f)
+
+theorem Orbital.UniqueMultiple.star.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.212405414._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)} {q : α}
+    {f : α → α},
+  Orbital.UniqueMultiple f q → Membership.mem A f → Orbital.InStar (Orbital.kernelArcs A) (Orbital.holes f) q
+
+theorem Orbital.UniqueMultiple.without.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.66233026._hygCtx._hyg.3 : Fintype α] {S : Finset α} {q : α}
+    {f : α → α},
+  Orbital.UniqueMultiple f q → Not (Membership.mem S q) → Eq
+    (HAdd.hAdd (Finset.card (Orbital.pre f S)) (Finset.card (Inter.inter S (Orbital.holes f)))) (Finset.card S)
+
+theorem Orbital.UniqueMultiple.with_target.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.1491970640._hygCtx._hyg.3 : Fintype α] {S : Finset α} {q : α}
+    {f : α → α},
+  Orbital.UniqueMultiple f q → Membership.mem S q → Eq (Finset.card (Orbital.pre f S))
+    (HAdd.hAdd (Finset.card S) (Finset.card (Inter.inter (Compl.compl S) (Orbital.holes f))))
+
+theorem Orbital.UniqueMultiple.size.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.1687928787._hygCtx._hyg.3 : Fintype α] {q : α} {f : α → α},
+  Orbital.UniqueMultiple f q → Eq (Finset.card (Orbital.pre f (Singleton.singleton q)))
+    (HAdd.hAdd (Finset.card (Orbital.holes f)) (OfNat.ofNat 1))
+
+theorem Orbital.kernel_entering.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.3165064137._hygCtx._hyg.3 : Fintype α] (A B : Set (α → α)),
+  LE.le B A → Orbital.Entering A (Orbital.kernelArcs B)
+
+theorem Orbital.kernel_balanced.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.1977513540._hygCtx._hyg.3 : Fintype α] {A : Set (α → α)}
+    (P : Set (Equiv.Perm α)),
+  (forall (f : α → α),
+    Membership.mem A f → Or (Function.Bijective f) (Exists (fun (q : α) => Orbital.UniqueMultiple f q))) →
+  Orbital.Balanced A (Orbital.finalWeak P (Orbital.kernelArcs A))
+
+theorem Orbital.reset_bound_kernels.{u_1} :
+  forall {α : Type u_1} [inst._@.Kernels.40678153._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {A : Set (α → α)} {q : α} {f : α → α},
+  Orbital.TransOn P → LE.le (Orbital.permLetters P) A → (forall {B : Set (α → α)},
+  LE.le B A → Membership.mem B f → Orbital.UniqueMultiple f q → Orbital.Sync A → Orbital.Balanced A
+      (Orbital.finalWeak P (Orbital.kernelArcs B)) →
+  Exists
+    (fun (g : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And
+        (Orbital.Short A
+          (Orbital.kernelBound (Fintype.card α) (Orbital.components P (Orbital.kernelArcs B))
+            (HSub.hSub (Fintype.card α) (Orbital.rank f))) g) (forall (x : α), Eq (g x) z))))
+
+theorem Orbital.labelled_kernel_bound.{u_1 u_2} :
+  forall {α : Type u_1} [inst._@.Kernels.4028504922._hygCtx._hyg.3 : Fintype α] {q : α} {σ : Type u_2}
+    (δ : σ → α → α),
+  Orbital.groupTransitive (Orbital.generators δ) → (forall (a : σ),
+    Or (Function.Bijective (δ a)) (Exists (fun (u : α) => Orbital.UniqueMultiple (δ a) u))) →
+  (forall (a : σ),
+  Orbital.UniqueMultiple (δ a) q → Exists
+      (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) →
+  Exists
+    (fun (w : List σ) =>
+    And
+      (LE.le (List.length w)
+        (Orbital.kernelBound (Fintype.card α)
+          (Orbital.components (Orbital.generators δ) (Orbital.kernelArcs (Set.range δ)))
+          (HSub.hSub (Fintype.card α) (Orbital.rank (δ a)))))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z))))
+
+theorem Orbital.group_cut.{u_1} :
+  forall {α : Type u_1} [inst._@.Labelled.2002612333._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)},
+  Orbital.groupTransitive P → Orbital.TransOn P
+
+theorem Orbital.generators_subset.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} (δ : σ → α → α),
+  LE.le (Orbital.permLetters (Orbital.generators δ)) (Set.range δ)
+
+theorem Orbital.short_run.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} (δ : σ → α → α) (w : List σ),
+  Orbital.Short (Set.range δ) (List.length w) (Orbital.run δ w)
+
+theorem Orbital.realize.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} (δ : σ → α → α) {i : Nat} {f : α → α},
+  Orbital.Short (Set.range δ) i f → Exists
+    (fun (w : List σ) => And (LE.le (List.length w) i) (Eq (Orbital.run δ w) f))
+
+theorem Orbital.labelled_sync.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} (δ : σ → α → α),
+  Exists (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) → Orbital.Sync
+    (Set.range δ)
+
+theorem Orbital.labelled_bound_blocks.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.Labelled.2251172027._hygCtx._hyg.4 : Fintype α]
+    (δ : σ → α → α),
+  Orbital.groupTransitive (Orbital.generators δ) → (forall (a : σ),
+    LE.le (Fintype.card α) (HAdd.hAdd (Orbital.rank (δ a)) (OfNat.ofNat 1))) →
+  Exists (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  Exists
+    (fun (w : List σ) =>
+    And
+      (LE.le (List.length w)
+        (Orbital.componentBound (Fintype.card α)
+          (Orbital.components (Orbital.generators δ) (Orbital.defects (Set.range δ)))))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z)))
+
+theorem Orbital.labelled_bound.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.Labelled.2636469491._hygCtx._hyg.4 : Fintype α]
+    (δ : σ → α → α),
+  Orbital.groupTransitive (Orbital.generators δ) → (forall (a : σ),
+    LE.le (Fintype.card α) (HAdd.hAdd (Orbital.rank (δ a)) (OfNat.ofNat 1))) →
+  Exists (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) → LE.le
+      (OfNat.ofNat 3) (Fintype.card α) →
+  Exists
+    (fun (w : List σ) =>
+    And
+      (LE.le (List.length w)
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (Fintype.card α))
+          (HMul.hMul (HSub.hSub (Fintype.card α) (OfNat.ofNat 3))
+            (HAdd.hAdd (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) (HDiv.hDiv (Fintype.card α) (OfNat.ofNat 2))))))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z)))
+
+theorem Orbital.PointDiameter.cut.{u_1} :
+  forall {α : Type u_1} {P : Set (Equiv.Perm α)} {d : Nat}, Orbital.PointDiameter P d → Orbital.TransOn P
+
+theorem Orbital.Reach.twoWay_symm.{u_1} :
+  forall {α : Type u_1} (R : Orbital.Reach α), Orbital.Reach.Symm (Orbital.Reach.twoWay R)
+
+theorem Orbital.Reach.twoWay_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.2585432833._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α),
+  Eq (Orbital.Reach.blocks (Orbital.Reach.twoWay R)) (Orbital.Reach.blocks R)
+
+theorem Orbital.Reach.strict_merge.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.1687655984._hygCtx._hyg.4 : Fintype α] (R T : Orbital.Reach α),
+  Orbital.Reach.Extends R T → (forall {x y : α},
+  Not (Orbital.Reach.rel (Orbital.Reach.twoWay R) x y) → Orbital.Reach.rel (Orbital.Reach.twoWay T) x y → LT.lt
+    (Finset.card (Orbital.Reach.blocks T)) (Finset.card (Orbital.Reach.blocks R)))
+
+theorem Orbital.Reach.reflect.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.1526940197._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α) {f : α → α},
+  Function.Bijective f → (forall {{x y : α}}, Orbital.Reach.rel R x y → Orbital.Reach.rel R (f x) (f y)) →
+  (forall {x y : α},
+  Orbital.Reach.rel R (f x) (f y) → Orbital.Reach.rel R x y)
+
+theorem Orbital.Reach.two_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.748417720._hygCtx._hyg.4 : Fintype α] (R T : Orbital.Reach α),
+  Orbital.Reach.Extends R T → (forall {x y : α},
+  Not (Orbital.Reach.rel (Orbital.Reach.twoWay R) x y) → Orbital.Reach.rel (Orbital.Reach.twoWay T) x y → LE.le
+    (HAdd.hAdd (Finset.card (Orbital.Reach.block R x)) (Finset.card (Orbital.Reach.block R y)))
+    (Finset.card (Orbital.Reach.block T x)))
+
+theorem Orbital.Reach.size_count.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.4236562980._hygCtx._hyg.4 : Fintype α] (R : Orbital.Reach α) {k : Nat},
+  (forall (x : α), LE.le k (Finset.card (Orbital.Reach.block R x))) → LE.le
+    (HMul.hMul (Finset.card (Orbital.Reach.blocks R)) k) (Fintype.card α)
+
+theorem Orbital.PointDiameter.merges.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.4237435613._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d i : Nat},
+  Orbital.PointDiameter P d → LE.le d i → Not
+      (Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E i)) →
+  Exists
+    (fun (x : α) =>
+    Exists
+      (fun (y : α) =>
+      And (Not (Orbital.Reach.rel (Orbital.Reach.twoWay (Orbital.strong P E i)) x y))
+        (Orbital.Reach.rel (Orbital.Reach.twoWay (Orbital.strong P E (HAdd.hAdd i (OfNat.ofNat 1)))) x y)))
+
+theorem Orbital.shift_word.{u_1} :
+  forall {α : Type u_1} {P : Set (Equiv.Perm α)} {E : α → α → Prop} {i j : Nat} {f : α → α},
+  Orbital.Short (Orbital.permLetters P) j f → (forall {x y : α},
+  Orbital.Reach.rel (Orbital.strong P E i) x y → Orbital.Reach.rel (Orbital.strong P E (HAdd.hAdd i j)) (f x)
+    (f y))
+
+theorem Orbital.PointDiameter.propagate.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.1342440981._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)} {d : Nat},
+  Orbital.PointDiameter P d → (forall (E : α → α → Prop) (i : Nat) (x y : α),
+  LE.le (Finset.card (Orbital.Reach.block (Orbital.strong P E i) x))
+    (Finset.card (Orbital.Reach.block (Orbital.strong P E (HAdd.hAdd i d)) y)))
+
+theorem Orbital.PointDiameter.initial_size.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.1526972720._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → (forall (x :
+      α),
+  LE.le (OfNat.ofNat 2) (Finset.card (Orbital.Reach.block (Orbital.strong P E (HAdd.hAdd d d)) x)))
+
+theorem Orbital.PointDiameter.advance.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.2655954485._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d i : Nat},
+  Orbital.PointDiameter P d → LE.le d i → Not
+      (Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E i)) →
+  (forall {k : Nat},
+  (forall (x : α), LE.le k (Finset.card (Orbital.Reach.block (Orbital.strong P E i) x))) → (forall (y : α),
+  LE.le (HMul.hMul k (OfNat.ofNat 2))
+    (Finset.card (Orbital.Reach.block (Orbital.strong P E (HAdd.hAdd (HAdd.hAdd i (OfNat.ofNat 1)) d)) y))))
+
+theorem Orbital.PointDiameter.finish.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.3233697943._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d i : Nat},
+  Orbital.PointDiameter P d → LE.le d i → (forall {t : Nat},
+  LE.le (Finset.card (Orbital.Reach.blocks (Orbital.strong P E i))) (HAdd.hAdd t (Orbital.components P E)) →
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E (HAdd.hAdd i t)))
+
+theorem Orbital.PointDiameter.radius.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.1632362441._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) →
+  Orbital.Reach.Extends (Orbital.finalWeak P E)
+    (Orbital.strong P E
+      (HAdd.hAdd (HAdd.hAdd d d) (HSub.hSub (HDiv.hDiv (Fintype.card α) (OfNat.ofNat 2)) (Orbital.components P E))))
+
+theorem Orbital.PointDiameter.rounds.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.2398836361._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → (forall (t :
+      Nat),
+  Not (Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E (Orbital.roundTime d t))) → (forall (x : α),
+  LE.le (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd t (OfNat.ofNat 1)))
+    (Finset.card (Orbital.Reach.block (Orbital.strong P E (Orbital.roundTime d t)) x))))
+
+theorem Orbital.PointDiameter.radius_rounds.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.3854538844._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → (forall (t :
+      Nat),
+  Orbital.Reach.Extends (Orbital.finalWeak P E)
+    (Orbital.strong P E
+      (HAdd.hAdd (Orbital.roundTime d t)
+        (HSub.hSub (HDiv.hDiv (Fintype.card α) (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd t (OfNat.ofNat 1))))
+          (Orbital.components P E)))))
+
+theorem Orbital.PointDiameter.radius_small_blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.Point.3208451114._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {d : Nat},
+  Orbital.PointDiameter P d → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q))) → (forall (t :
+      Nat),
+  (forall (B : Finset α),
+    Membership.mem (Orbital.Reach.blocks (Orbital.finalWeak P E)) B → LT.lt (Finset.card B)
+      (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd t (OfNat.ofNat 2)))) →
+  Orbital.Reach.Extends (Orbital.finalWeak P E) (Orbital.strong P E (Orbital.roundTime d t)))
+
+theorem Orbital.PointRouting.diameter.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} {d : Nat} {δ : σ → α → α},
+  Orbital.PointRouting δ d → Orbital.PointDiameter (Orbital.generators δ) d
+
+theorem Orbital.InStar.blocks.{u_1} :
+  forall {α : Type u_1} [inst._@.RankBound.2516396504._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {H : Finset α} {q : α},
+  Orbital.InStar E H q → Orbital.TransOn P → And (LE.le (OfNat.ofNat 1) (Orbital.components P E))
+    (LE.le (HMul.hMul (Orbital.components P E) (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1))) (Fintype.card α))
+
+theorem Orbital.kernelBound_le_rankBound :
+  forall {n b h : Nat},
+  LE.le (OfNat.ofNat 1) b → LE.le (OfNat.ofNat 1) h → LE.le (HMul.hMul b (HAdd.hAdd h (OfNat.ofNat 1))) n → LE.le
+    (Orbital.kernelBound n b h) (Orbital.rankBound n (HSub.hSub n h))
+
+theorem Orbital.rankBound_at_defect_one :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 3) n → Eq (Orbital.rankBound n (HSub.hSub n (OfNat.ofNat 1))) (Orbital.bound n)
+
+theorem Orbital.rankBound_mono :
+  forall {n r s : Nat}, LE.le r s → LE.le (Orbital.rankBound n r) (Orbital.rankBound n s)
+
+theorem Orbital.rankBound_cerny :
+  forall {n r : Nat},
+  LE.le (OfNat.ofNat 3) n → LE.le (OfNat.ofNat 2) r → LE.le
+      (HMul.hMul r (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) r))
+      (HMul.hMul (OfNat.ofNat 2) (HPow.hPow n (OfNat.ofNat 2))) →
+  LE.le (Orbital.rankBound n r) (HPow.hPow (HSub.hSub n (OfNat.ofNat 1)) (OfNat.ofNat 2))
+
+theorem Orbital.labelled_rank_bound.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.RankBound.132912737._hygCtx._hyg.4 : Fintype α] {q : α}
+    (δ : σ → α → α),
+  Orbital.groupTransitive (Orbital.generators δ) → (forall (a : σ),
+    Or (Function.Bijective (δ a)) (Exists (fun (u : α) => Orbital.UniqueMultiple (δ a) u))) →
+  (forall (a : σ),
+  Orbital.UniqueMultiple (δ a) q → Exists
+      (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) →
+  Exists
+    (fun (w : List σ) =>
+    And (LE.le (List.length w) (Orbital.rankBound (Fintype.card α) (Orbital.rank (δ a))))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z))))
+
+theorem Orbital.labelled_cerny.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.RankBound.1187583407._hygCtx._hyg.4 : Fintype α] {q : α}
+    (δ : σ → α → α),
+  Orbital.groupTransitive (Orbital.generators δ) → (forall (a : σ),
+    Or (Function.Bijective (δ a)) (Exists (fun (u : α) => Orbital.UniqueMultiple (δ a) u))) →
+  (forall (a : σ),
+  Orbital.UniqueMultiple (δ a) q → Exists
+      (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) →
+  LE.le (OfNat.ofNat 3) (Fintype.card α) → LE.le (OfNat.ofNat 2) (Orbital.rank (δ a)) → LE.le
+      (HMul.hMul (Orbital.rank (δ a)) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Fintype.card α)) (Orbital.rank (δ a))))
+      (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Fintype.card α) (OfNat.ofNat 2))) →
+  Exists
+    (fun (w : List σ) =>
+    And (LE.le (List.length w) (HPow.hPow (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z))))
+
+theorem Orbital.residual_potential.{u_1} :
+  forall {α : Type u_1} [inst._@.Saving.368508193._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {H : Finset α} {q : α},
+  Orbital.TransOn P → Orbital.InStar E H q → (forall (j : Nat),
+  Not
+      (Orbital.Reach.Extends (Orbital.finalWeak P E)
+        (Orbital.strong P E (HAdd.hAdd (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) j))) →
+  LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (Orbital.Reach.potential (Orbital.strong P E (HAdd.hAdd (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)) j)))
+        (HMul.hMul j (OfNat.ofNat 2))) (HSub.hSub (Finset.card H) (OfNat.ofNat 1))) (Fintype.card α))
+
+theorem Orbital.square_le_bits :
+  forall {s : Nat},
+  LE.le (OfNat.ofNat 1) s → (forall (e : Nat),
+  LE.le (HPow.hPow s (OfNat.ofNat 2))
+    (HPow.hPow (OfNat.ofNat 2) (HSub.hSub (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) s) e) (OfNat.ofNat 2))))
+
+theorem Orbital.split_allowance :
+  forall {x M s : Nat},
+  LE.le (HMul.hMul (OfNat.ofNat 2) x) (HAdd.hAdd M (OfNat.ofNat 1)) → LE.le (OfNat.ofNat 1) s → (forall (e : Nat),
+  LE.le (HPow.hPow x (OfNat.ofNat 2))
+    (HAdd.hAdd (HMul.hMul M (HSub.hSub x s))
+      (HPow.hPow (OfNat.ofNat 2) (HSub.hSub (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) s) e) (OfNat.ofNat 2)))))
+
+theorem Orbital.finish_bound :
+  forall {n b h R s : Nat},
+  LE.le (OfNat.ofNat 1) b → LE.le (OfNat.ofNat 1) h → LE.le (HMul.hMul b (HAdd.hAdd h (OfNat.ofNat 1))) n → LE.le
+      (OfNat.ofNat 1) s →
+  LE.le R
+      (HAdd.hAdd (HSub.hSub n (OfNat.ofNat 1))
+        (HSub.hSub (HDiv.hDiv (HSub.hSub (HSub.hSub n h) (OfNat.ofNat 1)) (OfNat.ofNat 2)) s)) →
+  LE.le R (Orbital.starRadius n b h) → LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HAdd.hAdd (HSub.hSub n h) (OfNat.ofNat 1)))
+        (HMul.hMul (HSub.hSub (HSub.hSub n h) (OfNat.ofNat 2)) (HAdd.hAdd R (OfNat.ofNat 1))))
+      (HPow.hPow (HSub.hSub b (OfNat.ofNat 1)) (OfNat.ofNat 2))) (Orbital.savingBound n (HSub.hSub n h) s)
+
+theorem Orbital.reset_bound_saving.{u_1} :
+  forall {α : Type u_1} [inst._@.Saving.75559099._hygCtx._hyg.4 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {A : Set (α → α)} {H : Finset α} {q : α},
+  Orbital.Entering A E → Orbital.TransOn P → LE.le (Orbital.permLetters P) A → Orbital.InStar E H q →
+  Orbital.Sync A → Orbital.Balanced A (Orbital.finalWeak P E) → (forall {a : α → α},
+  Membership.mem A a → (forall {z : α},
+  LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card (Orbital.pre a (Singleton.singleton z))) →
+  (forall {s : Nat},
+  LE.le (OfNat.ofNat 1) s → LE.le s
+      (HDiv.hDiv (HSub.hSub (HSub.hSub (Fintype.card α) (Finset.card H)) (OfNat.ofNat 1)) (OfNat.ofNat 2)) →
+  Exists
+    (fun (f : α → α) =>
+    Exists
+      (fun (z : α) =>
+      And (Orbital.Short A (Orbital.savingBound (Fintype.card α) (HSub.hSub (Fintype.card α) (Finset.card H)) s) f)
+        (forall (x : α), Eq (f x) z))))))
+
+theorem Orbital.labelled_saving.{u_1 u_2} :
+  forall {α : Type u_1} {σ : Type u_2} [inst._@.Saving.3921553284._hygCtx._hyg.4 : Fintype α] {q : α}
+    (δ : σ → α → α),
+  Orbital.groupTransitive (Orbital.generators δ) → (forall (a : σ),
+    Or (Function.Bijective (δ a)) (Exists (fun (u : α) => Orbital.UniqueMultiple (δ a) u))) →
+  (forall (a : σ),
+  Orbital.UniqueMultiple (δ a) q → Exists
+      (fun (v : List σ) => Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ v x) z)) →
+  (forall {s : Nat},
+  LE.le (OfNat.ofNat 1) s → LE.le s (HDiv.hDiv (HSub.hSub (Orbital.rank (δ a)) (OfNat.ofNat 1)) (OfNat.ofNat 2)) →
+  Exists
+    (fun (w : List σ) =>
+    And (LE.le (List.length w) (Orbital.savingBound (Fintype.card α) (Orbital.rank (δ a)) s))
+      (Exists (fun (z : α) => forall (x : α), Eq (Orbital.run δ w x) z)))))
+
+theorem Orbital.InStar.arc.{u_1} :
+  forall {α : Type u_1} {E : α → α → Prop} {H : Finset α} {q : α},
+  Orbital.InStar E H q → Exists (fun (p : α) => Exists (fun (q : α) => And (E p q) (Ne p q)))
+
+theorem Orbital.reach_set.{u_1} :
+  forall {α : Type u_1} [inst._@.Star.3571401338._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {H : Finset α},
+  Orbital.TransOn P → Finset.Nonempty H → (forall (y : α),
+  Exists
+    (fun (x : α) =>
+    And (Membership.mem H x)
+      (Exists
+        (fun (f : α → α) =>
+        And (Orbital.Short (Orbital.permLetters P) (HSub.hSub (Fintype.card α) (Finset.card H)) f) (Eq (f x) y)))))
+
+theorem Orbital.star_source.{u_1} :
+  forall {α : Type u_1} [inst._@.Star.132278668._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {H : Finset α} {q : α},
+  Orbital.TransOn P → Orbital.InStar E H q → (forall {C : Finset α},
+  Membership.mem (Orbital.Reach.sources (Orbital.strong P E (HSub.hSub (Fintype.card α) (OfNat.ofNat 1)))) C → LE.le
+    (HAdd.hAdd (Finset.card H) (OfNat.ofNat 1)) (Finset.card C))
+
+theorem Orbital.Reach.mass_sources.{u_1} :
+  forall {α : Type u_1} [inst._@.Star.1190916278._hygCtx._hyg.3 : Fintype α] (R W : Orbital.Reach α),
+  Orbital.Reach.Extends R W → Orbital.Reach.Symm W → (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.blocks R) C → Orbital.Reach.Extreme R C → LE.le (OfNat.ofNat 2)
+      (Finset.card C)) →
+  (forall (k : Nat),
+  (forall (C : Finset α),
+    Membership.mem (Orbital.Reach.sources R) C → LE.le (HAdd.hAdd (OfNat.ofNat 2) k) (Finset.card C)) →
+  LE.le (HAdd.hAdd (Orbital.Reach.potential R) (HMul.hMul (Finset.card (Orbital.Reach.blocks W)) k))
+    (Fintype.card α))
+
+theorem Orbital.star_radius.{u_1} :
+  forall {α : Type u_1} [inst._@.Star.3676466970._hygCtx._hyg.3 : Fintype α] {P : Set (Equiv.Perm α)}
+    {E : α → α → Prop} {H : Finset α} {q : α},
+  Orbital.TransOn P → Orbital.InStar E H q → Orbital.Reach.Extends (Orbital.finalWeak P E)
+    (Orbital.strong P E (Orbital.starRadius (Fintype.card α) (Orbital.components P E) (Finset.card H)))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α

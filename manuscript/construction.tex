@@ -1,0 +1,23 @@
+\section{Construction and verification}\label{sec:check}
+
+\ifFull
+Given a transition table as in Theorem~\ref{thm:rank}, the proofs construct a reset word in $O(|\Sigma|n^2+n^3)$ time. Run a breadth-first search on ordered pairs from all initial arcs, using permutation letters and remembering a witnessing singular letter at each root. Stop at depth $n-2+\floor{n/2}$. Theorem~\ref{thm:radius} guarantees that the weak components obtained are the terminal blocks. A scan for a shortest entering arc implements~\eqref{eq:extension}, including the last step. For Lemma~\ref{lem:split} run a second search on ordered pairs, starting from all pairs in a common block. Use all letters and stop at depth $b-1$. A shortest path to a pair with exactly one endpoint in $S$ gives a shortest splitting word.
+
+Both searches run just once. They use $O(n^2)$ space beyond the transition table and output for arrays of distances and predecessor pointers, and for queues. To avoid a separate list of permutation letters, at each depth one may scan the letters, testing bijectivity once per letter before processing that level. This costs $O(|\Sigma|n^2)$ in total, since there are $O(n)$ levels and $O(n^2)$ pairs. Each of at most $n$ extensions scans $O(n^2)$ pairs and takes preimages under $O(n)$ letters. The same shortest choices work for~\eqref{eq:saving} and~\eqref{eq:fast}.
+
+\else
+For Theorem~\ref{thm:rank}, run a breadth-first search on ordered pairs from $E$ using permutation letters. A scan of the distances gives a shortest entering word whenever the set splits a block. A second search from pairs in a common block, using all letters, supplies shortest splitting words. Store predecessor pointers and a witnessing singular letter at each root in the first search. Both searches run just once in $O(|\Sigma|n^2)$ total time. At each of at most $n$ extensions, scanning the tables and computing the preimages takes $O(n^2)$ time.
+\fi
+
+\ifFull\else
+\paragraph{Methods.} We used generative models to propose and challenge proofs, construct examples and write code. The resulting claims were checked by separate mathematical readings, finite searches and formal verification in the scope stated below. The declaration before the references details the tools and contributions.
+\fi
+The Lean~4 supplement proves the radius bounds~\eqref{eq:R}, \eqref{eq:joint}, \eqref{eq:jointstar} and~\eqref{eq:fivecount}, the upper bound for $m=5$, and the reset inequalities~\eqref{eq:B}, \eqref{eq:F}, \eqref{eq:raw}--\eqref{eq:block}, \ifFull\eqref{eq:saving} and~\eqref{eq:fast}\else\eqref{eq:fast} and~\eqref{eq:saving}\fi. It also checks the two sufficient conditions for the \Cerny{} bound. For an explicit alphabet the labelled statements assert the existence of words over that alphabet. The supplement pins Lean~4.35.0 and Mathlib and includes a theorem index, axiom checks and instructions for independent replay of the exported terms. The asymptotic deductions, variants using both degrees, \ifFull membership tests of Corollary~\ref{cor:test}, relaxation in Section~\ref{sec:collective}, \fi examples and algorithmic analysis are proved here on paper.
+
+\ifFull
+\section{Questions}
+
+Can the connected radius be bounded by $n+o(n)$? Section~\ref{sec:odd} gives the lower bound $n$ for odd $n$, while Section~\ref{sec:five} rules out such a bound for disconnected terminal graphs. For reset words the relevant question is how often an expensive extension is necessary. Section~\ref{sec:saving} limits the number of long extensions, but saves only a lower-order term. Can one bring the average cost down to $n+o(n)$, perhaps by using more than one singular letter in a single extension?
+\else
+Appendix~\ref{sec:saving} proves~\eqref{eq:asymp} by counting long extensions. Appendix~\ref{sec:sharp} proves two sharpness claims. For each $b$ the radius $6b-1$ at $m=5$ can be attained with a length $b-1$ split, and in a second family $\rho$ has order $d(1+\log(n/d))$. Is the connected radius at most $n+o(n)$?
+\fi
