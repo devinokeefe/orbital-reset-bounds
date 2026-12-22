@@ -13,7 +13,7 @@
 \usepackage{bookmark}
 \newif\ifFull\Fulltrue
 \input{notation}
-\hypersetup{pdftitle={\PaperTitle},pdfauthor={},
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\PaperAuthor},
  pdfkeywords={synchronizing automaton, reset threshold, orbital graph, transitive permutation group}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -25,13 +25,17 @@
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\MainKeywords}[1]{\par\smallskip\noindent\textbf{Keywords.} #1.}
 \title{\bfseries\LARGE \PaperTitle}
-\author{}
+\author{\PaperAuthor}
 \date{}
 \IfFileExists{authors-journal.tex}{\input{authors-journal}}{}
 \setlength{\emergencystretch}{1em}
 \begin{document}
 \IfFileExists{authors-journal.tex}{\maketitle}{%
-  \begin{center}\LARGE\bfseries \PaperTitle\end{center}}
+  \begin{center}
+    {\LARGE\bfseries \PaperTitle\par}
+    \medskip
+    {\large\PaperAuthor\par}
+  \end{center}}
 \begin{abstract}
 \input{abstract}
 \end{abstract}

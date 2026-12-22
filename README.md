@@ -1,5 +1,7 @@
 # Quadratic reset bounds via directed orbital graphs
 
+**Devin O’Keefe** · 22 December 2026
+
 [**Read the paper**](output/pdf/Orbital-reset-bounds.pdf) · [LaTeX source](manuscript/paper.tex) · [Lean 4 proofs](verification/README.md) · [Verification records](verification/evidence/README.md)
 
 A reset word sends every state of a deterministic complete automaton to the same state. How long can a shortest reset word be when the permutation letters act transitively?
@@ -20,7 +22,7 @@ Counting the sets that require long extensions gives a stronger asymptotic estim
 
 Each defect-one letter gives an edge from its missing output to its repeated output. The proof tracks the graph formed by the images of these edges under permutation words of increasing length. We count each strongly connected component once and give it one extra unit if it is a source or a sink. After the weak components stabilize, this count drops by at least two at every unfinished step.
 
-The paper also treats singular letters with one nonsingleton fibre of arbitrary size. Write $d$ for the directed diameter of the action of the permutation letters on **states**. In this class the reset bound is subquadratic when $d=o(n)$. The Černý bound follows if $d\le \lceil(2n+2)/5\rceil$ or the minimum letter rank is at most $(\sqrt{3}-1)n$. These results apply to the stated classes of automata.
+The paper also treats singular letters with one nonsingleton fibre of arbitrary size. Write $d$ for the directed diameter of the action of the permutation letters on **states**. In this class the reset bound is subquadratic when $d=o(n)$. The Černý bound follows if $d\le \lceil(2n+2)/5\rceil$ or the minimum letter rank is at most $(\sqrt{3}-1)n$. The unrestricted conjecture is outside the scope of these bounds.
 
 ## Read and reproduce
 
@@ -43,4 +45,4 @@ The first proof build downloads the pinned dependencies. The [supplement](verifi
 
 ## Status
 
-Research manuscript for review. The [AI disclosure](manuscript/disclosure.tex) describes the contributions of OpenAI Codex and Google Gemini 4 Neon. The manuscript has no author byline in this version. No peer review or acceptance is claimed.
+This is a research manuscript. The [AI disclosure](manuscript/disclosure.tex) describes the contributions of OpenAI Codex and Google Gemini 4 Neon. No peer review or acceptance is claimed.

@@ -1,6 +1,6 @@
 # Manuscript sources
 
-**Quadratic reset bounds via directed orbital graphs**
+**Quadratic reset bounds via directed orbital graphs** by Devin O’Keefe
 
 * **paper.tex** is the full journal manuscript. It uses the standard article class for initial review, with no assertion of acceptance, publication or licence.
 * **dlt.tex** is a shorter, self-contained LNCS version for DLT 2027. Its three proof appendices follow the references. The title is capitalized to suit the template. The versions share the same proofs of the main results. Equation and theorem numbers differ.
@@ -38,9 +38,9 @@ The source uses LaTeX's current hooks, T1 fonts and BibTeX. A full TeX Live dist
 
 The project was tested with MiKTeX 25.12 on Windows and TeX Live 2026 on Linux, using LNCS 2.26. On the newer LaTeX kernel the class loads **aliascnt**, which emits an obsolescence notice. The driver reports this particular upstream notice for the LNCS target and permits it in strict mode. The notice does not affect the equations, numbering or references.
 
-## Human-authored metadata
+## Author information and declarations
 
-Names, affiliations, addresses and declarations depend on the author and the venue. No identities have been inferred from paths or prior correspondence. Provide only verified information. The files below are optional inputs for the private draft. Keep each in the same directory as the entry point.
+The author is set in **notation.tex** and the short running name in **dlt.tex**. Both PDFs include the byline and the author metadata. The manuscript supplies no affiliation or contact address. The files below are optional for a submission build. Keep each in the same directory as the entry point.
 
 | File | Expected content |
 |---|---|
@@ -50,10 +50,10 @@ Names, affiliations, addresses and declarations depend on the author and the ven
 | declarations-dlt.tex | The required LNCS author declarations and any acknowledgments. These appear before the mandatory AI declaration. |
 | responsibility.tex | Only the text that the responsible humans have confirmed after checking the entire work. This file is appended to the existing tool disclosure in both versions. |
 
-To set the PDF author field as well, place the following in the relevant author file with accurate plain-text names. Angle brackets here denote data to supply, never literal release text.
+If a venue needs a different title block, check that the visible byline and metadata still agree. An optional author file can also override the PDF author field. Replace the bracketed text with the approved name.
 
 ~~~tex
 \hypersetup{pdfauthor={<approved public names>}}
 ~~~
 
-No personal files are necessary for the supplied build. Only supply them in a working copy once authorship is settled. Recheck the bibliography, the AI declaration and page counts before distributing any files. For an archive that requires precompiled bibliography output, regenerate the **.bbl** after all changes and include the one matching the selected root. Avoid sending the second root, internal reports or the whole private review archive.
+The supplied build needs no local metadata files. Recheck the bibliography, AI declaration and page limits after changes. For an archive that requires precompiled bibliography output, regenerate the **.bbl** after all changes and include the one matching the selected root. Send only the source files for that version.
